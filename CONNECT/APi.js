@@ -63,6 +63,43 @@ async function getWoRMSInfo(scientificName) {
   };
 }
 
+// ========================================
+// TÌM KIẾM SINH VẬT BIỂN THEO TÊN
+// ========================================
+
+async function searchMarineSpecies(query, limit = 10) {
+    const keyword = query.trim();
+
+    if (keyword.length < 2) {
+        return [];
+    }
+
+    const url =
+        `${API.worms}/AphiaRecordsByName/` +
+        `${encodeURIComponent(keyword)}` +
+        `?like=true&marine_only=true`;
+
+    const records = await fetchJSON(url);
+
+    if (!Array.isArray(records)) {
+        return [];
+    }
+
+    return records
+        .filter(record =>
+            record.AphiaID &&
+            record.scientificname
+        )
+        .map(record => ({
+            aphiaID: record.AphiaID,
+            scientificName: record.scientificname,
+            acceptedName:
+                record.valid_name || record.scientificname,
+            status: record.status || "Unknown"
+        }))
+        .slice(0, limit);
+}
+
 
 // ========================================
 // 3. OBIS - ĐỘ SÂU VÀ TỌA ĐỘ GHI NHẬN

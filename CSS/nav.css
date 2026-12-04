@@ -10,59 +10,64 @@ body {
     color: #e8f7ff;
 }
 
-/* Navbar */
+/* ===== NAVBAR - THE ABYSS ===== */
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
     width: 100%;
-    min-height: 80px;
-    padding: 16px 6%;
+    min-height: 82px;
+    padding: 16px 5%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 28px;
 
-    background: linear-gradient(
-        90deg,
-        #061522,
-        #0b2d43,
-        #082033
-    );
+    background: rgba(7, 19, 28, 0.92);
+    border-bottom: 1px solid rgba(104, 166, 184, 0.25);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 
-    border-bottom: 1px solid rgba(80, 220, 255, 0.25);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
+/* Logo */
 .logo {
-    color: #e8f7ff;
+    color: #e4f3f6;
     text-decoration: none;
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
     white-space: nowrap;
 }
 
 .logo span {
-    color: #36d9ff;
+    color: #78b8c5;
 }
 
+/* Search */
 .search-form {
     display: flex;
     align-items: center;
     flex: 1;
-    max-width: 460px;
+    max-width: 440px;
     min-width: 180px;
-    height: 42px;
+    height: 43px;
 
-    background-color: #102e42;
-    border: 1px solid #28536b;
-    border-radius: 8px;
+    background: #081923;
+    border: 1px solid #294653;
+    border-radius: 7px;
     overflow: hidden;
 
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: 0.3s ease;
 }
 
 .search-form:focus-within {
-    border-color: #36d9ff;
-    box-shadow: 0 0 12px rgba(54, 217, 255, 0.2);
+    border-color: #5798ac;
+    box-shadow: 0 0 15px rgba(87, 152, 172, 0.16);
 }
 
 .search-form input {
@@ -71,35 +76,41 @@ body {
     height: 100%;
     padding: 0 14px;
 
-    color: #e8f7ff;
+    color: #e4f3f6;
     background: transparent;
     border: none;
     outline: none;
-    font-size: 14px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
 }
 
 .search-form input::placeholder {
-    color: #8caaba;
+    color: #829da8;
 }
 
 .search-form button {
     height: 100%;
-    padding: 0 18px;
+    padding: 0 19px;
 
-    color: #061522;
-    background-color: #36d9ff;
+    color: #e4f3f6;
+    background: linear-gradient(135deg, #31758a, #24586c);
     border: none;
-    font-size: 14px;
-    font-weight: 700;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
     cursor: pointer;
 
-    transition: background-color 0.3s;
+    transition: 0.3s ease;
 }
 
 .search-form button:hover {
-    background-color: #8aeaff;
+    background: linear-gradient(135deg, #438da1, #31758a);
 }
 
+/* Navigation links */
 .nav-links {
     display: flex;
     align-items: center;
@@ -108,38 +119,110 @@ body {
 }
 
 .nav-links a {
-    color: #c4dce8;
+    color: #b9cdd3;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
     white-space: nowrap;
 
-    transition: color 0.3s;
+    transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: #36d9ff;
+    color: #8fc4ce;
 }
 
 .nav-links .add-btn {
     display: inline-block;
-    padding: 11px 16px;
+    padding: 11px 17px;
 
-    color: #061522;
-    background-color: #36d9ff;
-    border: 1px solid #36d9ff;
-    border-radius: 8px;
+    color: #dcecf0;
+    background: linear-gradient(135deg, #31758a, #24586c);
+    border: 1px solid #5798ac;
+    border-radius: 5px;
 
-    transition: all 0.3s;
+    transition: 0.3s ease;
 }
 
 .nav-links .add-btn:hover {
-    color: #061522;
-    background-color: #8aeaff;
-    border-color: #8aeaff;
-    box-shadow: 0 0 14px rgba(54, 217, 255, 0.25);
+    background: linear-gradient(135deg, #438da1, #31758a);
+    box-shadow: 0 0 15px rgba(87, 152, 172, 0.2);
 }
 
+/* Login / Signup */
+.login-btn,
+.signup-btn {
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+}
+
+.login-btn {
+    color: #dcecf0;
+    border: 1px solid #5798ac;
+}
+
+.login-btn:hover {
+    background: rgba(87, 152, 172, 0.15);
+}
+
+.signup-btn {
+    color: #e4f3f6;
+    background: linear-gradient(135deg, #31758a, #24586c);
+    border: 1px solid #5798ac;
+}
+
+.signup-btn:hover {
+    background: #438da1;
+}
+
+/* User info */
+#user-display,
+#nav-user-email {
+    color: #a9cbd3;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#logout-btn {
+    padding: 9px 15px;
+    color: #dcecf0;
+    background: transparent;
+    border: 1px solid #5798ac;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#logout-btn:hover {
+    background: #31758a;
+}
+
+.nav-auth,
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-auth a,
+.nav-user button {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Responsive */
 @media (max-width: 900px) {
     .navbar {
         flex-wrap: wrap;
@@ -160,24 +243,24 @@ body {
 
 @media (max-width: 480px) {
     .navbar {
-        padding: 16px 5%;
-        gap: 16px;
+        padding: 14px 5%;
+        gap: 14px;
     }
 
     .logo {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .nav-links {
-        gap: 12px;
+        gap: 10px;
     }
 
     .nav-links a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .nav-links .add-btn {
-        padding: 10px;
+        padding: 9px;
     }
 
     .search-form button {

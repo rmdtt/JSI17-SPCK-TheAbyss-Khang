@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/CSS/nav.css">
     <link rel="stylesheet" href="/CSS/ct&footer.css">
     <link rel="stylesheet" href="/CSS/ifm.css">
+    <link rel="stylesheet" href="/CSS/search.css">
     <title>Information</title>
 </head>
 
@@ -14,7 +15,7 @@
     <nav class="navbar">
         <a href="home.html" class="logo">The <span>Abyss</span></a>
 
-        <form class="search-form" action="#" method="get">
+        <form class="search-form" action="javascript:void(0)" method="get">
             <input type="search" name="creature" placeholder="Creature's name or depth..."
                 aria-label="Search for a sea creature or depth">
             <button type="submit">Search</button>
@@ -129,7 +130,16 @@
         <button id="add-to-aquarium-btn" type="button">
             ADD TO AQUARIUM
         </button>
+
         <p id="add-aquarium-status"></p>
+
+        <!-- Chỉ hiện với sinh vật do người dùng thêm -->
+        <div id="delete-creature-container" style="display: none;">
+            <button id="delete-creature-btn" type="button">
+                DELETE CREATURE
+            </button>
+            <p id="delete-creature-status"></p>
+        </div>
     </div>
 
     <footer>
@@ -157,6 +167,7 @@
 
     <!-- Creature information -->
     <script src="/JS/ifm.js"></script>
+    <script src="/JS/search.js"></script>
 </body>
 
 </html>

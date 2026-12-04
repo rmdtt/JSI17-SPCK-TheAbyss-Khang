@@ -136,13 +136,19 @@ select {
     background: linear-gradient(180deg, #17384a 0%, #174258 34%, #0b2a3a 70%, #071a25 100%);
     box-shadow: 0 0 40px #66b2d01a, inset 0 0 45px #0008, 0 30px 60px #0009;
     transition: filter .5s;
+    --depth-lighting: 1;
 }
 
 .water-light {
     position: absolute;
     inset: -15%;
-    background: linear-gradient(110deg, transparent 25%, #b0e5ee0c 48%, transparent 70%);
+    background: linear-gradient(110deg,
+            transparent 25%,
+            rgba(176, 229, 238, 0.25) 48%,
+            transparent 70%);
     animation: waterDrift 9s ease-in-out infinite alternate;
+    opacity: var(--water-brightness, 1);
+    transition: opacity 0.3s ease;
 }
 
 .surface {
@@ -158,25 +164,25 @@ select {
 
 .fish {
     position: absolute;
-    top: 38%;
-    left: 25%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     font-size: 54px;
     z-index: 4;
     filter: drop-shadow(0 5px 9px #0005);
-    animation: fishSwim 16s ease-in-out infinite;
+    animation: none !important;
+}
+
+.fish img {
+    display: block;
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
 }
 
 .fish-shadow {
-    position: absolute;
-    left: 28%;
-    top: 48%;
-    width: 65px;
-    height: 16px;
-    border-radius: 50%;
-    background: #020c12;
-    opacity: .25;
-    filter: blur(8px);
-    animation: shadowSwim 16s ease-in-out infinite;
+    display: none;
+    animation: none !important;
 }
 
 .decoration {
@@ -379,7 +385,10 @@ select {
 
 .control-panel {
     right: 28px;
+    bottom: 88px;
     width: 320px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
 }
 
 .creature-title {
@@ -914,5 +923,294 @@ select {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+    }
+}
+
+.brightness-control {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.brightness-control label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #b9eaff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+#brightness-slider {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #55d8ff;
+}
+
+.feed-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(2, 12, 22, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.feed-modal[hidden] {
+    display: none;
+}
+
+.feed-panel {
+    width: min(340px, 85%);
+    padding: 25px;
+    border: 1px solid #39758a;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #102c3c, #071722);
+    box-shadow: 0 0 30px #35c9ed25;
+    color: #dceef5;
+}
+
+.feed-panel h3 {
+    margin-top: 0;
+    color: #65dfff;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.feed-panel p {
+    font-size: 13px;
+    color: #9bb8c5;
+}
+
+.feed-panel p strong {
+    color: #65dfff;
+}
+
+.feed-panel label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#food-amount {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #39758a;
+    border-radius: 7px;
+    background: #071722;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.feed-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.feed-actions button {
+    flex: 1;
+    padding: 11px;
+    border: 1px solid #39758a;
+    border-radius: 7px;
+    background: #12394a;
+    color: #dff8ff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.feed-actions button:hover {
+    background: #1c6076;
+}
+
+/* =================================
+   FOOD ANIMATION
+================================= */
+
+.food-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.food-particle {
+    position: absolute;
+    top: 8%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff1a8, #d99a42 65%, #9c642c);
+    box-shadow: 0 0 8px rgba(255, 205, 100, 0.5);
+    animation: foodFall 3s ease-in forwards;
+}
+
+@keyframes foodFall {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(var(--fall-distance, 550px)) scale(0.6);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   ALGAE ANIMATION
+================================= */
+
+.algae-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+
+    background:
+        linear-gradient(to right,
+            rgba(65, 130, 48, 0.65),
+            transparent 10%,
+            transparent 90%,
+            rgba(65, 130, 48, 0.65)),
+        linear-gradient(to bottom,
+            rgba(75, 145, 52, 0.55),
+            transparent 15%,
+            transparent 85%,
+            rgba(75, 145, 52, 0.55));
+}
+
+.algae-layer::before,
+.algae-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    opacity: 0.5;
+    animation: algaeMove 8s ease-in-out infinite alternate;
+}
+
+.algae-layer::before {
+    background:
+        radial-gradient(ellipse, rgba(105, 160, 53, 0.6) 0%, transparent 70%);
+    background-size: 45px 35px;
+}
+
+.algae-layer::after {
+    background:
+        radial-gradient(ellipse, rgba(49, 110, 43, 0.55) 0%, transparent 70%);
+    background-size: 60px 45px;
+    animation-delay: -3s;
+}
+
+@keyframes algaeMove {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 30px 20px;
+    }
+}
+
+/* =====================================
+   COMMENTS HUD
+===================================== */
+
+.game-hud .comments-box {
+    width: 310px;
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+    margin: 16px 0 14px auto;
+    padding: 15px;
+    text-align: left;
+
+    background: rgba(5, 20, 32, 0.92);
+    border: 1px solid rgba(54, 217, 255, 0.35);
+    border-radius: 9px;
+
+    box-shadow:
+        0 0 15px rgba(54, 217, 255, 0.08),
+        inset 0 0 15px rgba(54, 217, 255, 0.025);
+}
+
+.comments-heading {
+    color: #36d9ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(54, 217, 255, 0.2);
+    margin-bottom: 12px;
+}
+
+.comment-section {
+    margin-bottom: 10px;
+}
+
+.comment-label {
+    color: #7e9ba9;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.comment-time {
+    color: #36d9ff;
+    font-size: 10px;
+    opacity: 0.8;
+    margin-bottom: 5px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.game-hud .notice,
+#creature-comment {
+    color: #c4dce8;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.comment-divider {
+    height: 1px;
+    background: rgba(54, 217, 255, 0.18);
+    margin: 12px 0;
+}
+
+.game-hud .status-label {
+    margin-top: 12px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .game-hud .comments-box {
+        width: 260px;
+        padding: 12px;
+    }
+
+    .game-hud .notice,
+    #creature-comment {
+        font-size: 11px;
     }
 }

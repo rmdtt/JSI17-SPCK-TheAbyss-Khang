@@ -1,12 +1,16 @@
 
 /* =================================
    THE ABYSS - ADD CREATURES
+   Dark teal glass design
 ================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@500;600;700&display=swap');
 
 .add-cre-container {
     width: min(850px, 92%);
     margin: 35px auto 110px;
-    color: #c4dce8;
+    color: #dcecf0;
+    font-family: 'Inter', sans-serif;
 }
 
 /* Upload section */
@@ -16,35 +20,38 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     min-height: 210px;
     padding: 30px;
-    border: 1px dashed rgba(54, 217, 255, 0.65);
-    border-radius: 18px;
-    background: linear-gradient(
-        145deg,
-        rgba(12, 54, 75, 0.65),
-        rgba(3, 23, 37, 0.9)
-    );
+
+    border: 1px dashed rgba(104, 166, 184, 0.5);
+    border-radius: 15px;
+
+    background: rgba(12, 31, 42, 0.72);
+    backdrop-filter: blur(12px);
+
     cursor: pointer;
     transition: 0.3s ease;
 }
 
 .add-cre-upload:hover {
-    border-color: #36d9ff;
-    background: rgba(21, 75, 100, 0.5);
-    box-shadow: 0 0 25px rgba(54, 217, 255, 0.15);
+    border-color: #78b8c5;
+    background: rgba(20, 48, 60, 0.85);
+    box-shadow: 0 0 25px rgba(87, 152, 172, 0.12);
 }
 
 .add-cre-upload h2 {
-    color: #36d9ff;
-    font-size: 20px;
-    letter-spacing: 3px;
+    color: #a9cbd3;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 2px;
     margin-bottom: 8px;
 }
 
 .add-cre-upload p {
-    color: #91b8c9;
-    font-size: 14px;
+    color: #91abb5;
+    font-size: 13px;
     margin: 5px;
 }
 
@@ -60,13 +67,13 @@
     max-height: 230px;
     object-fit: contain;
     margin: 25px auto 15px;
-    filter: drop-shadow(0 0 15px rgba(54, 217, 255, 0.25));
+    filter: drop-shadow(0 0 12px rgba(120, 184, 197, 0.2));
 }
 
 #add-cre-filename {
     text-align: center;
-    color: #36d9ff;
-    font-size: 13px;
+    color: #a9cbd3;
+    font-size: 12px;
     overflow-wrap: anywhere;
 }
 
@@ -75,27 +82,33 @@
 .add-cre-information {
     margin-top: 35px;
     padding: 32px;
-    border: 1px solid rgba(54, 217, 255, 0.25);
-    border-radius: 18px;
-    background: linear-gradient(
-        145deg,
-        rgba(8, 39, 57, 0.95),
-        rgba(3, 20, 33, 0.98)
-    );
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+    border: 1px solid rgba(104, 166, 184, 0.3);
+    border-radius: 15px;
+
+    background: rgba(12, 31, 42, 0.88);
+
+    box-shadow:
+        0 0 40px rgba(20, 100, 130, 0.1),
+        0 20px 60px rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .add-cre-information h2 {
-    color: #36d9ff;
-    font-size: 23px;
-    letter-spacing: 3px;
+    color: #e4f3f6;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
     text-align: center;
     margin: 0 0 8px;
 }
 
 .add-cre-info-subtitle {
     text-align: center;
-    color: #789eaf;
+    color: #91abb5;
     font-size: 13px;
     margin-bottom: 30px;
 }
@@ -120,10 +133,10 @@
 }
 
 .add-cre-field label {
-    color: #a9dce9;
+    color: #b9cdd3;
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
 
 /* Inputs */
@@ -134,32 +147,36 @@
     width: 100%;
     box-sizing: border-box;
     padding: 14px 15px;
-    border: 1px solid rgba(93, 164, 190, 0.25);
-    border-radius: 9px;
+
+    border: 1px solid #294653;
+    border-radius: 7px;
     outline: none;
-    background: rgba(2, 19, 31, 0.8);
-    color: #d8f3ff;
-    font-family: inherit;
-    font-size: 14px;
+
+    background: #081923;
+    color: #e4f3f6;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+
     transition: 0.25s ease;
 }
 
 .add-cre-field input:hover,
 .add-cre-field select:hover,
 .add-cre-field textarea:hover {
-    border-color: rgba(54, 217, 255, 0.5);
+    border-color: #5798ac;
 }
 
 .add-cre-field input:focus,
 .add-cre-field select:focus,
 .add-cre-field textarea:focus {
-    border-color: #36d9ff;
-    box-shadow: 0 0 12px rgba(54, 217, 255, 0.12);
+    border-color: #78b8c5;
+    box-shadow: 0 0 0 3px rgba(87, 152, 172, 0.12);
 }
 
 .add-cre-field input::placeholder,
 .add-cre-field textarea::placeholder {
-    color: #57798a;
+    color: #829da8;
 }
 
 .add-cre-field select {
@@ -167,8 +184,8 @@
 }
 
 .add-cre-field select option {
-    background: #071d2b;
-    color: #d8f3ff;
+    background: #081923;
+    color: #e4f3f6;
 }
 
 /* Add button */
@@ -178,24 +195,26 @@
     min-width: 210px;
     margin: 35px auto 0;
     padding: 15px 30px;
-    border: 1px solid #36d9ff;
-    border-radius: 9px;
-    background: linear-gradient(
-        100deg,
-        #36d9ff,
-        #16a8d4
-    );
-    color: #031a27;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 2px;
+
+    border: 1px solid #5798ac;
+    border-radius: 7px;
+
+    background: linear-gradient(135deg, #31758a, #24586c);
+    color: #e4f3f6;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
     cursor: pointer;
     transition: 0.3s ease;
 }
 
 .add-cre-btn:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 0 22px rgba(54, 217, 255, 0.4);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #438da1, #31758a);
+    box-shadow: 0 0 18px rgba(87, 152, 172, 0.2);
 }
 
 .add-cre-btn:disabled {
@@ -207,7 +226,7 @@
     min-height: 22px;
     margin-top: 15px;
     text-align: center;
-    color: #36d9ff;
+    color: #a9cbd3;
     font-size: 13px;
 }
 
@@ -220,11 +239,13 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
+
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(0, 10, 20, 0.85);
-    backdrop-filter: blur(7px);
+
+    background: rgba(0, 5, 15, 0.82);
+    backdrop-filter: blur(9px);
 }
 
 .add-cre-modal.active {
@@ -235,29 +256,31 @@
     width: 100%;
     max-width: 420px;
     padding: 32px 26px;
-    border: 1px solid #36d9ff;
-    border-radius: 18px;
-    background: linear-gradient(
-        145deg,
-        #092b3d,
-        #041521
-    );
-    color: #c4dce8;
+
+    border: 1px solid rgba(104, 166, 184, 0.4);
+    border-radius: 13px;
+
+    background: rgba(12, 31, 42, 0.97);
+    color: #dcecf0;
+
     text-align: center;
-    box-shadow: 0 0 30px rgba(54, 217, 255, 0.2);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
     animation: addCreModalIn 0.3s ease;
 }
 
 .add-cre-modal-content h2 {
-    color: #36d9ff;
-    font-size: 22px;
-    letter-spacing: 2px;
+    color: #e4f3f6;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     margin-bottom: 15px;
 }
 
 .add-cre-modal-content p {
-    color: #a9c9d8;
-    font-size: 14px;
+    color: #a9cbd3;
+    font-size: 13px;
     line-height: 1.7;
 }
 
@@ -272,26 +295,69 @@
 .add-cre-modal button {
     min-width: 135px;
     padding: 12px 18px;
-    border: 1px solid #36d9ff;
-    border-radius: 8px;
+
+    border: 1px solid #5798ac;
+    border-radius: 6px;
+
     background: transparent;
-    color: #36d9ff;
-    font-weight: bold;
+    color: #c5d9df;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
     cursor: pointer;
     transition: 0.3s ease;
 }
 
 .add-cre-modal button:hover {
-    background: #36d9ff;
-    color: #031a27;
-    box-shadow: 0 0 15px rgba(54, 217, 255, 0.4);
+    background: #31758a;
+    border-color: #5798ac;
+    color: #ffffff;
 }
+
+/* Depth range */
+
+.depth-range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.depth-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.depth-input-group label {
+    font-size: 12px;
+    color: #a9cbd3;
+}
+
+.depth-input-group input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.depth-separator {
+    color: #78b8c5;
+    font-size: 22px;
+    font-weight: 500;
+    margin-top: 24px;
+}
+
+/* Animation */
 
 @keyframes addCreModalIn {
     from {
         opacity: 0;
         transform: translateY(15px) scale(0.96);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);

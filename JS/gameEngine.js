@@ -14,7 +14,10 @@ window.AbyssGame = (() => {
     health: 100,
     mood: 72,
     hunger: 20,
+    creatureSizeCm: 0,
+    feedsToday: 0,
     cleanliness: 100,
+    lastCleanDay: 0,
     toyActive: false,
     lightOn: true,
     paused: false,
@@ -28,6 +31,26 @@ window.AbyssGame = (() => {
 
   function clamp(value, min = 0, max = 100) {
     return Math.min(max, Math.max(min, value));
+  }
+
+  function setCreatureSize(sizeCm) {
+    const size = Number(sizeCm);
+
+    state.creatureSizeCm =
+      Number.isFinite(size) && size > 0 ? size : 0;
+  }
+
+  function getHungerRate() {
+    const size = state.creatureSizeCm;
+
+    if (size >= 1000) {
+      return 0.075 * (size / 1000);
+    }
+
+    if (size >= 50) return 0.05;
+    if (size >= 10) return 0.035;
+
+    return 0.025;
   }
 
   function getPhase() {
@@ -61,7 +84,9 @@ window.AbyssGame = (() => {
     state.temperature += (target - state.temperature) * Math.min(1, simSeconds * 0.025);
 
     // Slow simulated needs progression.
-    state.hunger = clamp(state.hunger + simSeconds * 0.025);
+    state.hunger = clamp(
+      state.hunger + simSeconds * getHungerRate()
+    );
     state.cleanliness = clamp(state.cleanliness - simSeconds * 0.012);
 
     // Mood responds to toy, food and cleanliness; gently drifts.
@@ -73,11 +98,22 @@ window.AbyssGame = (() => {
 
     // Health is a simplified game mechanic.
     let healthChange = 0;
-    if (state.hunger > 85) healthChange -= simSeconds * 0.018;
-    if (state.cleanliness < 25) healthChange -= simSeconds * 0.02;
+
+    // Starving: lose 2% health every 2 real seconds at 1x speed.
+    if (state.hunger > 80) {
+      healthChange -= realSeconds * (2 / 3);
+    }
+
+    // Dirtier water causes faster health loss.
+    const dirtiness = (100 - state.cleanliness) / 100;
+    healthChange -= simSeconds * dirtiness * 0.04;
     if (state.mood < 20) healthChange -= simSeconds * 0.006;
     if (Math.abs(state.temperature - 24) > 4) healthChange -= simSeconds * 0.012;
-    if (state.hunger < 65 && state.cleanliness > 65 && state.mood > 45) healthChange += simSeconds * 0.002;
+
+    if (state.hunger < 65 && state.cleanliness > 65 && state.mood > 45) {
+      healthChange += simSeconds * 0.002;
+    }
+
     state.health = clamp(state.health + healthChange);
 
     // Risk accumulates under poor conditions; illness system comes in a later phase.
@@ -88,19 +124,69 @@ window.AbyssGame = (() => {
     }
 
     if (state.day > previousDay) {
+      state.feedsToday = 0;
       state.lastNotice = `A new simulated day begins. Day ${state.day}.`;
     }
   }
 
-  function feed() {
-    state.hunger = clamp(state.hunger - 35);
-    state.mood = clamp(state.mood + 8);
-    state.lastNotice = "A meal was served. Hunger eased and mood improved.";
+
+  function feed(amount) {
+    if (!Number.isFinite(amount) || amount <= 0) {
+      state.lastNotice = "Invalid food amount.";
+      return false;
+    }
+
+    // Maximum 3 feeds per simulated day
+    if (state.feedsToday >= 3) {
+      state.lastNotice = "You have used all 3 feeds for today!";
+      return false;
+    }
+
+    // 100% Hunger = 7500 FU
+    const requiredFood = state.hunger * 75;
+
+    if (amount <= requiredFood) {
+      const hungerReduction = amount / 75;
+
+      state.hunger = clamp(state.hunger - hungerReduction);
+      state.mood = clamp(state.mood + 8);
+      state.lastNotice = "Your creature has been fed successfully!";
+
+    } else {
+      // Excess food dirties the tank
+      const excessFood = amount - requiredFood;
+
+      state.hunger = 0;
+
+      const cleanlinessLoss = Math.min(excessFood / 75, 60);
+      state.cleanliness = clamp(state.cleanliness - cleanlinessLoss);
+
+      if (excessFood > 750) {
+        state.health = clamp(state.health - 3);
+        state.lastNotice = "Too much food! Water cleanliness and health decreased.";
+      } else {
+        state.lastNotice = "Extra food left in the tank. Water cleanliness decreased.";
+      }
+    }
+
+    // Every valid feeding action consumes one feed
+    state.feedsToday++;
+
+    return true;
   }
 
+
   function cleanTank() {
-    state.cleanliness = clamp(state.cleanliness + 38);
+    if (state.lastCleanDay === state.day) {
+      state.lastNotice = "You have already cleaned the tank today. Come back tomorrow!";
+      return false;
+    }
+
+    state.cleanliness = clamp(state.cleanliness + 10);
+    state.lastCleanDay = state.day;
     state.lastNotice = "The tank was cleaned. Water clarity improved.";
+
+    return true;
   }
 
   function toggleToy() {
@@ -170,6 +256,6 @@ window.AbyssGame = (() => {
 
   return {
     step, feed, cleanTank, toggleToy, toggleLight, adjustTemperature,
-    togglePause, setSpeed, reset, save, load, getState
+    togglePause, setSpeed, setCreatureSize, reset, save, load, getState
   };
 })();

@@ -11,6 +11,107 @@ const imageLoading = document.getElementById("image-loading");
 let currentCreature = null;
 let currentUser = null;
 
+function getSizeCategory(sizeCm) {
+    if (!Number.isFinite(Number(sizeCm))) return "UNKNOWN";
+
+    const size = Number(sizeCm);
+
+    if (size < 10) return "SMALL";
+    if (size < 50) return "MEDIUM";
+    if (size <= 400) return "LARGE";
+
+    return "HUGE";
+}
+
+
+// =====================================
+// QUẢN LÝ NÚT XÓA SINH VẬT
+// =====================================
+
+const deleteContainer = document.getElementById(
+    "delete-creature-container"
+);
+
+const deleteButton = document.getElementById(
+    "delete-creature-btn"
+);
+
+const deleteStatus = document.getElementById(
+    "delete-creature-status"
+);
+
+function showDeleteButton(show) {
+    if (deleteContainer) {
+        deleteContainer.style.display = show ? "block" : "none";
+    }
+}
+
+showDeleteButton(false);
+
+
+// =====================================
+// XÓA SINH VẬT FIRESTORE
+// =====================================
+
+if (deleteButton) {
+    deleteButton.addEventListener("click", async () => {
+        if (!currentUser || !customId) {
+            alert("You do not have permission to delete this creature.");
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this creature? This action cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        try {
+            deleteButton.disabled = true;
+
+            if (deleteStatus) {
+                deleteStatus.textContent = "Deleting creature...";
+            }
+
+            const creatureRef = db
+                .collection("users")
+                .doc(currentUser.uid)
+                .collection("creatures")
+                .doc(customId);
+
+            // Kiểm tra tài liệu trước khi xóa
+            const creatureDoc = await creatureRef.get();
+
+            if (!creatureDoc.exists) {
+                throw new Error("Creature no longer exists.");
+            }
+
+            await creatureRef.delete();
+
+            if (deleteStatus) {
+                deleteStatus.textContent = "Creature deleted successfully!";
+            }
+
+            showDeleteButton(false);
+
+            alert("Creature deleted successfully!");
+
+            window.location.href = "home.html";
+
+        } catch (error) {
+            console.error("Delete creature error:", error);
+
+            if (deleteStatus) {
+                deleteStatus.textContent =
+                    error.message || "Unable to delete creature.";
+            }
+
+            deleteButton.disabled = false;
+        }
+    });
+}
+
+
 
 // =====================================
 // HÀM HIỂN THỊ TEXT
@@ -139,13 +240,15 @@ async function loadAPIcreature() {
         setText("scientific-name", data.scientificName);
         setText("creature-scientific", data.scientificName);
 
+        const sizeCm = Number(data.size?.valueCm);
+
+        const sizeCategory = getSizeCategory(sizeCm);
+
         setText(
             "creature-size",
-            data.size?.category === "unknown"
+            sizeCategory === "UNKNOWN"
                 ? "Unknown"
-                : data.size
-                    ? `${data.size.category} (${data.size.valueCm} cm)`
-                    : "Unknown"
+                : `${sizeCategory} (${sizeCm} cm)`
         );
 
         setText(
@@ -189,6 +292,9 @@ async function loadAPIcreature() {
 async function loadCustomCreature(user) {
     try {
         if (!user) {
+            currentUser = null;
+            showDeleteButton(false);
+
             setText("creature-name", "Login required");
 
             setText(
@@ -200,10 +306,7 @@ async function loadCustomCreature(user) {
             return;
         }
 
-        if (!customId) {
-            throw new Error("Missing creature ID.");
-        }
-
+        currentUser = user;
         // Chỉ đọc collection của tài khoản hiện tại
         const creatureDoc = await db
             .collection("users")
@@ -219,6 +322,8 @@ async function loadCustomCreature(user) {
         }
 
         const data = creatureDoc.data();
+        // Chỉ hiện nút xóa khi tải được sinh vật cá nhân
+        showDeleteButton(true);
         currentCreature = {
             scientificName: data.scientificName,
             displayName: data.scientificName,
@@ -240,7 +345,15 @@ async function loadCustomCreature(user) {
         setText("creature-scientific", data.scientificName);
 
         // Hiển thị 5 thông tin đã lưu
-        setText("creature-size", data.size);
+        const sizeCm = Number(data.size);
+        const sizeCategory = getSizeCategory(sizeCm);
+
+        setText(
+            "creature-size",
+            sizeCategory === "UNKNOWN"
+                ? "Unknown"
+                : `${sizeCategory} (${sizeCm} cm)`
+        );
         setText("creature-depth", data.depthRange);
         setText("creature-water-type", data.waterType);
         setText("creature-habitat", data.habitat);
@@ -277,6 +390,7 @@ async function loadCustomCreature(user) {
         setText("creature-water-type", "Unknown");
         setText("creature-habitat", "Unknown");
         setText("creature-aphia", "Unknown");
+        showDeleteButton(false);
     }
 }
 
@@ -286,27 +400,104 @@ async function loadCustomCreature(user) {
 // =====================================
 
 async function loadCreaturePage() {
-    // Ưu tiên ID sinh vật cá nhân
-    if (customId) {
-        if (typeof auth === "undefined" ||
-            typeof db === "undefined") {
-            setText("creature-name", "Firebase unavailable");
-            setText(
-                "creature-description",
-                "Unable to connect to the database."
-            );
-            return;
-        }
-
-        auth.onAuthStateChanged(async (user) => {
-            await loadCustomCreature(user);
-        });
-
+    if (typeof auth === "undefined") {
+        setText("creature-name", "Firebase unavailable");
         return;
     }
 
-    // Sinh vật API
-    await loadAPIcreature();
+    auth.onAuthStateChanged(async (user) => {
+        currentUser = user;
+
+        if (customId) {
+            if (!user) {
+                await loadCustomCreature(null);
+                return;
+            }
+
+            await loadCustomCreature(user);
+            return;
+        }
+
+        await loadAPIcreature();
+    });
 }
 
+// =====================================
+// THÊM SINH VẬT VÀO AQUARIUM
+// =====================================
+
+const addToAquariumButton = document.getElementById(
+    "add-to-aquarium-btn"
+);
+
+const addAquariumStatus = document.getElementById(
+    "add-aquarium-status"
+);
+
+if (addToAquariumButton) {
+    addToAquariumButton.addEventListener("click", async () => {
+        if (!currentUser) {
+            if (addAquariumStatus) {
+                addAquariumStatus.textContent =
+                    "Please log in to use your Aquarium.";
+            }
+            return;
+        }
+
+        if (!currentCreature) {
+            if (addAquariumStatus) {
+                addAquariumStatus.textContent =
+                    "Creature information is not ready yet.";
+            }
+            return;
+        }
+
+        if (!currentCreature.imageURL) {
+            if (addAquariumStatus) {
+                addAquariumStatus.textContent =
+                    "This creature does not have a valid image.";
+            }
+            return;
+        }
+
+        try {
+            addToAquariumButton.disabled = true;
+
+            if (addAquariumStatus) {
+                addAquariumStatus.textContent =
+                    "Adding creature to Aquarium...";
+            }
+
+            await db
+                .collection("users")
+                .doc(currentUser.uid)
+                .collection("aquarium")
+                .doc("current")
+                .set({
+                    ...currentCreature,
+                    userId: currentUser.uid,
+                    updatedAt:
+                        firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+            if (addAquariumStatus) {
+                addAquariumStatus.textContent =
+                    "Creature added to your Aquarium successfully!";
+            }
+
+        } catch (error) {
+            console.error("Add to Aquarium error:", error);
+
+            if (addAquariumStatus) {
+                addAquariumStatus.textContent =
+                    "Unable to add creature. Please try again.";
+            }
+
+        } finally {
+            addToAquariumButton.disabled = false;
+        }
+    });
+}
+
+// Khởi chạy trang thông tin sinh vật
 loadCreaturePage();

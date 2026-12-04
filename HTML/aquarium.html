@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
         #content {
             text-align: center;
@@ -22,42 +24,51 @@
             text-shadow: 0 0 15px rgba(54, 217, 255, 0.4);
         }
     </style>
+
     <link rel="stylesheet" href="/CSS/nav.css">
     <link rel="stylesheet" href="/CSS/ct&footer.css">
     <link rel="stylesheet" href="/CSS/aquarium.css">
+    <link rel="stylesheet" href="/CSS/search.css">
+
     <title>The Aquarium</title>
 </head>
 
 <body>
+
     <nav class="navbar">
         <a href="home.html" class="logo">The <span>Abyss</span></a>
 
-        <form class="search-form" action="#" method="get">
-            <input type="search" name="creature" placeholder="Creature's name or depth..."
-                aria-label="Search for a sea creature or depth">
+        <form class="search-form" action="javascript:void(0)" method="get">
+            <input
+                type="search"
+                name="creature"
+                placeholder="Creature's name or depth..."
+                aria-label="Search for a sea creature or depth"
+            >
             <button type="submit">Search</button>
         </form>
 
         <ul class="nav-links">
             <li>
-                <a href="aquarium.html" onclick="return checkAuthNavigation(event, this.href)">
+                <a href="aquarium.html"
+                    onclick="return checkAuthNavigation(event, this.href)">
                     Your Aquarium
                 </a>
             </li>
+
             <li>
-                <a href="addCre.html" class="add-btn" onclick="return checkAuthNavigation(event, this.href)">
+                <a href="addCre.html" class="add-btn"
+                    onclick="return checkAuthNavigation(event, this.href)">
                     Add Creature
                 </a>
             </li>
         </ul>
 
-        <!-- Hiện khi CHƯA đăng nhập -->
         <div class="nav-auth" id="nav-auth">
             <a href="login.html" class="login-btn">LOGIN</a>
             <a href="signup.html" class="signup-btn">SIGN UP</a>
         </div>
 
-        <!-- Hiện khi ĐÃ đăng nhập -->
         <div class="nav-user" id="nav-user" style="display:none;">
             <span id="nav-user-email"></span>
             <button type="button" id="logout-btn">LOG OUT</button>
@@ -65,127 +76,356 @@
     </nav>
 
     <main class="room">
+
         <div class="wall"></div>
         <div class="floor"></div>
         <div class="window-glow"></div>
         <div class="ac" aria-label="Air conditioner"></div>
-        <div class="lamp"><span class="lamp-glow"></span></div>
+        <div class="lamp">
+            <span class="lamp-glow"></span>
+        </div>
 
+        <!-- AQUARIUM -->
         <section class="aquarium" id="aquarium" aria-label="Aquarium">
+
             <div class="water-light"></div>
+            <div class="algae-layer" id="algae-layer"></div>
+            <div class="food-layer" id="food-layer"></div>
             <div class="surface"></div>
+
             <div class="fish" id="fish" aria-label="Your virtual creature">
                 🐠
             </div>
+
             <div class="fish-shadow"></div>
-            <img src="/IMG/coral1.png" class="decoration coral-large" alt="">
-            <img src="/IMG/coral2.png" class="decoration coral-medium" alt="">
+
+            <img src="/IMG/coral1.png"
+                class="decoration coral-large" alt="">
+
+            <img src="/IMG/coral2.png"
+                class="decoration coral-medium" alt="">
+
             <div class="rock rock-left"></div>
             <div class="rock rock-right"></div>
             <div class="sand"></div>
             <div class="bubble-layer" id="bubble-layer"></div>
             <div class="glass-reflection"></div>
+
         </section>
 
         <div class="table"></div>
         <div class="room-light"></div>
 
+        <!-- BRAND -->
         <header class="brand">
             <div class="brand-name">THE ABYSS</div>
             <div class="brand-subtitle">AQUARIUM ROOM</div>
         </header>
 
+        <!-- GAME HUD -->
         <section class="game-hud">
+
             <div class="hud-label">SIMULATION</div>
-            <div class="hud-time" id="game-clock">Day 1 · 08:00</div>
-            <div class="hud-sub" id="day-phase">DAYLIGHT</div>
-            <div class="hud-label status-label">STATUS</div>
-            <div class="status-online"><span class="status-dot"></span> ONLINE</div>
+
+            <div class="hud-time" id="game-clock">
+                Day 1 · 08:00
+            </div>
+
+            <div class="hud-sub" id="day-phase">
+                DAYLIGHT
+            </div>
+
+            <!-- COMMENTS -->
+            <div class="comments-box">
+
+                <div class="comments-heading">
+                    COMMENTS
+                </div>
+
+                <!-- ACTIVITY LOG -->
+                <div class="comment-section">
+
+                    <div class="comment-label">
+                        ACTIVITY LOG
+                    </div>
+
+                    <div id="notice-time" class="comment-time">
+                        Day 1 · 08:00
+                    </div>
+
+                    <div class="notice" id="notice">
+                        Everything looks calm.
+                    </div>
+
+                </div>
+
+                <div class="comment-divider"></div>
+
+                <!-- CREATURE'S THOUGHTS -->
+                <div class="comment-section">
+
+                    <div class="comment-label">
+                        CREATURE'S THOUGHTS
+                    </div>
+
+                    <div id="creature-comment-time" class="comment-time">
+                        Day 1 · 08:00
+                    </div>
+
+                    <div id="creature-comment">
+                        I feel comfortable here!
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- STATUS -->
+            <div class="hud-label status-label">
+                STATUS
+            </div>
+
+            <div class="status-online">
+                <span class="status-dot"></span>
+                ONLINE
+            </div>
+
         </section>
 
+        <!-- CREATURE CARD -->
         <section class="creature-card">
+
             <div class="creature-title">
+
                 <div>
                     <div class="eyebrow">YOUR CREATURE</div>
-                    <h2 id="creature-name">Luma</h2>
-                    <div class="species">Virtual marine creature</div>
+
+                    <h2 id="creature-name">
+                        Luma
+                    </h2>
+
+                    <div class="species">
+                        Virtual marine creature
+                    </div>
                 </div>
-                <div class="mood-icon" id="mood-icon">☺</div>
+
+                <div class="mood-icon" id="mood-icon">
+                    ☺
+                </div>
+
             </div>
+
             <div class="mood-line">
-                <span id="mood-text">Content</span>
+                <span id="mood-text">Mood</span>
                 <span id="mood-value">72%</span>
             </div>
+
             <div class="meter">
                 <div class="meter-fill mood-fill" id="mood-meter"></div>
             </div>
+
             <div class="stats">
-                <div class="stat"><span>HEALTH</span><strong id="health-value">100%</strong>
+
+                <div class="stat">
+                    <span>HEALTH</span>
+                    <strong id="health-value">100%</strong>
+
                     <div class="meter">
                         <div class="meter-fill" id="health-meter"></div>
                     </div>
                 </div>
-                <div class="stat"><span>HUNGER</span><strong id="hunger-value">20%</strong>
+
+                <div class="stat">
+                    <span>HUNGER</span>
+                    <strong id="hunger-value">20%</strong>
+
                     <div class="meter">
                         <div class="meter-fill hunger-fill" id="hunger-meter"></div>
                     </div>
                 </div>
-                <div class="stat"><span>WATER CLEANLINESS</span><strong id="clean-value">100%</strong>
+
+                <div class="stat">
+                    <span>WATER CLEANLINESS</span>
+                    <strong id="clean-value">100%</strong>
+
                     <div class="meter">
                         <div class="meter-fill clean-fill" id="clean-meter"></div>
                     </div>
                 </div>
+
             </div>
-            <div class="notice" id="notice">Everything looks calm.</div>
+
         </section>
 
+        <!-- CONTROL PANEL -->
         <section class="control-panel">
+
             <div class="panel-heading">
+
                 <div>
                     <div class="eyebrow">CARE & ENVIRONMENT</div>
                     <h2>Controls</h2>
-                    <a href="instructions.html" class="help-btn" title="How to play">?</a>
+
+                    <a href="instructions.html"
+                        class="help-btn"
+                        title="How to play">?</a>
                 </div>
-                <button class="icon-button" id="pause-button" title="Pause simulation">Ⅱ</button>
+
+                <button class="icon-button"
+                    id="pause-button"
+                    title="Pause simulation">
+                    Ⅱ
+                </button>
+
             </div>
+
+            <!-- TEMPERATURE -->
             <div class="temperature-control">
+
                 <div class="control-row">
                     <span>WATER TEMPERATURE</span>
                     <strong id="temperature-value">24.0°C</strong>
                 </div>
+
                 <div class="temp-buttons">
                     <button class="small-button" id="temp-down">−</button>
+
                     <div class="temp-track">
                         <div id="temp-indicator"></div>
                     </div>
+
                     <button class="small-button" id="temp-up">+</button>
                 </div>
-                <div class="control-hint" id="temp-hint">Day/night variation is simulated.</div>
+
+                <div class="control-hint" id="temp-hint">
+                    Day/night variation is simulated.
+                </div>
+
             </div>
+
+            <!-- BRIGHTNESS -->
+            <div class="brightness-control">
+
+                <div class="control-row">
+                    <span>LIGHT BRIGHTNESS</span>
+                    <strong id="brightness-value">100%</strong>
+                </div>
+
+                <div class="temp-buttons">
+
+                    <button class="small-button" id="brightness-down">
+                        −
+                    </button>
+
+                    <div class="temp-track brightness-track">
+                        <div id="brightness-indicator"></div>
+                    </div>
+
+                    <button class="small-button" id="brightness-up">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="control-hint">
+                    Adjust aquarium lighting.
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
             <div class="action-grid">
-                <button class="action-button" id="feed-button"><span>♧</span><strong>Feed</strong><small>Favorite
-                        food</small></button>
-                <button class="action-button" id="clean-button"><span>✧</span><strong>Clean tank</strong><small>Remove
-                        debris</small></button>
-                <button class="action-button" id="toy-button"><span>◉</span><strong id="toy-label">Toy:
-                        Off</strong><small>Enrichment</small></button>
-                <button class="action-button" id="light-button"><span>☼</span><strong id="light-label">Light:
-                        On</strong><small>Lighting cycle</small></button>
+
+                <button class="action-button" id="feed-button">
+                    <span>♧</span>
+                    <strong>Feed</strong>
+                    <small>Favorite food</small>
+                </button>
+
+                <button class="action-button" id="clean-button">
+                    <span>✧</span>
+                    <strong>Clean tank</strong>
+                    <small>Remove debris</small>
+                </button>
+
+                <button class="action-button" id="toy-button">
+                    <span>◉</span>
+                    <strong id="toy-label">Toy: Off</strong>
+                    <small>Enrichment</small>
+                </button>
+
+                <button class="action-button" id="light-button">
+                    <span>☼</span>
+                    <strong id="light-label">Light: On</strong>
+                    <small>Lighting cycle</small>
+                </button>
+
             </div>
+
+            <!-- PANEL FOOTER -->
             <div class="panel-footer">
-                <button class="text-button" id="save-button">Save</button>
-                <button class="text-button" id="reset-button">New game</button>
-                <label class="speed-control">Speed
+
+                <button class="text-button" id="save-button">
+                    Save
+                </button>
+
+                <button class="text-button" id="reset-button">
+                    New game
+                </button>
+
+                <label class="speed-control">
+                    Speed
+
                     <select id="speed-select">
                         <option value="1">1×</option>
                         <option value="2">2×</option>
                         <option value="4">4×</option>
                     </select>
                 </label>
+
             </div>
+
         </section>
 
-        <div class="bottom-note">A SMALL WORLD, UNDER YOUR CARE</div>
+        <!-- FEED MODAL -->
+        <div id="feed-modal" class="feed-modal" hidden>
+
+            <div class="feed-panel">
+
+                <h3>FEED YOUR CREATURE</h3>
+
+                <p>
+                    Recommended amount:
+                    <strong id="recommended-food">0 FU</strong>
+                </p>
+
+                <label for="food-amount">
+                    Food amount (FU)
+                </label>
+
+                <input
+                    type="number"
+                    id="food-amount"
+                    min="0"
+                    step="0.5"
+                    value="0"
+                >
+
+                <p id="feed-hint" class="control-hint"></p>
+
+                <div class="feed-actions">
+                    <button id="confirm-feed">FEED</button>
+                    <button id="cancel-feed">CANCEL</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bottom-note">
+            A SMALL WORLD, UNDER YOUR CARE
+        </div>
+
     </main>
 
     <footer>
@@ -194,21 +434,23 @@
         If you have any bad experiences or any questions
         Please connect the phone number 08********
     </footer>
-    <!-- Firebase -->
+
+    <!-- FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
 
-    <!-- Firebase Config -->
+    <!-- FIREBASE CONFIG -->
     <script src="/CONNECT/firebase_config.js"></script>
 
-    <!-- Auth Navbar -->
+    <!-- AUTH NAVBAR -->
     <script src="/JS/auth-guard.js"></script>
 
-    <!-- Website scripts -->
+    <!-- WEBSITE SCRIPTS -->
     <script src="/JS/gameEngine.js"></script>
     <script src="/CONNECT/APi.js"></script>
     <script src="/JS/aquarium.js"></script>
-</body>
+    <script src="/JS/search.js"></script>
 
+</body>
 </html>

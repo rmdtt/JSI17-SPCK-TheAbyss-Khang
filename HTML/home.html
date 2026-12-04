@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="/CSS/ct&footer.css">
     <link rel="stylesheet" href="/CSS/home.css">
     <link rel="stylesheet" href="/CSS/auth-guard.css">
+    <link rel="stylesheet" href="/CSS/search.css">
     <title>The Abyss</title>
 </head>
 
@@ -49,9 +50,9 @@
     <nav class="navbar">
         <a href="home.html" class="logo">The <span>Abyss</span></a>
 
-        <form class="search-form" action="#" method="get">
-            <input type="search" name="creature" placeholder="Creature's name or depth..."
-                aria-label="Search for a sea creature or depth">
+        <form class="search-form" id="creature-search-form">
+            <input type="search" id="creature-search-input" name="creature" placeholder="Creature's name or depth..."
+                aria-label="Search for a sea creature or depth" autocomplete="off">
             <button type="submit">Search</button>
         </form>
 
@@ -110,6 +111,24 @@
         </div>
     </div>
 
+    <!-- Search Results -->
+    <div class="search-results-panel" id="search-results-panel" style="display: none;">
+        <div class="search-results-header">
+            <h3>SEARCH RESULTS</h3>
+            <button type="button" id="close-search-results" aria-label="Close search results">
+                &times;
+            </button>
+        </div>
+
+        <p class="search-results-count" id="search-results-count">
+            0 creatures found
+        </p>
+
+        <div class="search-results-list" id="search-results-list">
+            <!-- JavaScript sẽ hiển thị kết quả ở đây -->
+        </div>
+    </div>
+
     <div class="ocean">
         <div class="bubbles">
             <span class="bubble"></span>
@@ -141,28 +160,16 @@
         </span>
     </footer>
 
-    <!-- PapaParse: đọc dữ liệu CSV MOBS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-
-    <!-- API -->
-    <script src="CONNECT/APi.js"></script>
-
-    <!-- Main JavaScript -->
-    <script src="home.js"></script>
-
-    <script src="/CONNECT/APi.js"></script>
-    <script src="/JS/home.js"></script>
-    <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
 
-    <script src="/CONNECT/firebase_config.js"></script>>
-
     <script src="/CONNECT/firebase_config.js"></script>
-
-    <!-- Auth Navbar -->
+    <script src="/CONNECT/APi.js"></script>
+    <script src="/JS/home.js"></script>
     <script src="/JS/auth-guard.js"></script>
+    <script src="/JS/su-lg.js"></script>
+    <script src="/JS/search.js"></script>
 </body>
 
 </html>

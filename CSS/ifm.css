@@ -241,3 +241,38 @@ body {
     font-size: 14px;
     text-align: center;
 }
+
+#delete-creature-container {
+    margin-top: 15px;
+    text-align: center;
+}
+
+#delete-creature-btn {
+    padding: 12px 24px;
+    border: 2px solid #ff4d5a;
+    border-radius: 8px;
+    background: transparent;
+    color: #ff4d5a;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#delete-creature-btn:hover {
+    background: #ff4d5a;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 77, 90, 0.4);
+}
+
+#delete-creature-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#delete-creature-status {
+    margin-top: 10px;
+    color: #ff8b94;
+    font-size: 13px;
+}

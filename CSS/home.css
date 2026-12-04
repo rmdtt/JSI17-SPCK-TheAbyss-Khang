@@ -154,147 +154,186 @@ body {
     opacity: 0.28;
 }
 
+/* ===== DEPTH RULER ===== */
 .depth-ruler {
-  position: fixed;
-  left: 20px;
-  top: 100px;
-  width: 155px;
-  padding: 18px 14px;
-  box-sizing: border-box;
+    position: fixed;
+    left: 20px;
+    top: 105px;
+    width: 160px;
+    padding: 19px 15px;
 
-  color: #e6faff;
-  background: rgba(2, 18, 38, 0.88);
-  border: 1px solid rgba(112, 218, 250, 0.35);
-  border-radius: 16px;
+    box-sizing: border-box;
 
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-  font-family: Arial, sans-serif;
-  z-index: 900;
+    color: #dcecf0;
+    background: rgba(7, 19, 28, 0.91);
+    border: 1px solid rgba(104, 166, 184, 0.3);
+    border-radius: 12px;
 
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-15px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s ease,
-    visibility 0.35s ease;
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(220, 236, 240, 0.04);
+
+    font-family: 'Inter', sans-serif;
+    z-index: 900;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-15px);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s ease;
 }
 
 .depth-ruler.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
 }
 
+/* Ruler heading */
 .ruler-title {
-  color: #70dafa;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 22px;
+    color: #a9cbd3;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    line-height: 1.6;
+    margin-bottom: 22px;
 }
 
+/* Vertical scale */
 .ruler-track {
-  position: relative;
-  height: 300px;
-  margin-left: 5px;
+    position: relative;
+    height: 300px;
+    margin-left: 5px;
 }
 
 .ruler-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 2px;
-  background: rgba(112, 218, 250, 0.5);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        #8fc4ce,
+        rgba(87, 152, 172, 0.15)
+    );
 }
 
+/* Depth labels */
 .depth-mark {
-  position: absolute;
-  left: 17px;
-  transform: translateY(-50%);
-  color: #c2e7f3;
-  font-size: 11px;
-  white-space: nowrap;
+    position: absolute;
+    left: 17px;
+    transform: translateY(-50%);
+
+    color: #b9cdd3;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
 }
 
 .depth-mark::before {
-  content: "";
-  position: absolute;
-  right: calc(100% + 6px);
-  top: 50%;
-  width: 8px;
-  height: 2px;
-  background: #70dafa;
+    content: "";
+    position: absolute;
+    right: calc(100% + 6px);
+    top: 50%;
+
+    width: 8px;
+    height: 1px;
+    background: #78b8c5;
 }
 
+/* Submarine indicator */
 .submarine-pointer {
-  position: absolute;
-  top: 0;
-  left: -17px;
-  width: 40px;
-  height: 32px;
-  transform: translateY(-50%);
-  z-index: 2;
-  transition: top 0.12s linear;
+    position: absolute;
+    top: 0;
+    left: -17px;
+    width: 40px;
+    height: 32px;
+
+    transform: translateY(-50%);
+    z-index: 2;
+    transition: top 0.12s linear;
+
+    filter: drop-shadow(0 0 5px rgba(120, 184, 197, 0.3));
 }
 
 .submarine-pointer img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
+/* Current depth */
 .current-depth {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-top: 22px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(112, 218, 250, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-top: 22px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(104, 166, 184, 0.22);
 }
 
 #depth-value {
-  color: #70dafa;
-  font-size: 25px;
-  font-weight: bold;
+    color: #a9d0d7;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
 .current-depth small {
-  color: #9bbdce;
-  font-size: 9px;
-  letter-spacing: 1.5px;
+    color: #829da8;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
 }
 
+/* Mobile */
 @media (max-width: 600px) {
-  .depth-ruler {
-    left: 8px;
-    top: 85px;
-    width: 125px;
-    padding: 12px 10px;
-  }
+    .depth-ruler {
+        left: 8px;
+        top: 90px;
+        width: 125px;
+        padding: 13px 10px;
+        border-radius: 9px;
+    }
 
-  .ruler-track {
-    height: 230px;
-  }
+    .ruler-title {
+        font-size: 10px;
+        margin-bottom: 16px;
+    }
 
-  .depth-mark {
-    left: 14px;
-    font-size: 9px;
-  }
+    .ruler-track {
+        height: 230px;
+    }
 
-  .submarine-pointer {
-    width: 34px;
-    height: 27px;
-    left: -14px;
-  }
+    .depth-mark {
+        left: 14px;
+        font-size: 9px;
+    }
 
-  #depth-value {
-    font-size: 21px;
-  }
+    .submarine-pointer {
+        width: 34px;
+        height: 27px;
+        left: -14px;
+    }
+
+    #depth-value {
+        font-size: 20px;
+    }
 }
 
 .depth-ruler.visible {
@@ -373,31 +412,27 @@ body {
 }
 
 #shallow {
-  position: relative;
-  width: 100%;
-  height: 400px;
-  min-height: 200px;
+    position: relative;
+    width: 100%;
+    height: 1000px;
 }
 
 #medium {
-  position: relative;
-  width: 100%;
-  height: 2000px;
-  min-height: 400px;
+    position: relative;
+    width: 100%;
+    height: 4000px;
 }
 
 #deep {
-  position: relative;
-  width: 100%;
-  height: 8000px;
-  min-height: 2000px;
+    position: relative;
+    width: 100%;
+    height: 15000px;
 }
 
 #abyssal {
-  position: relative;
-  width: 100%;
-  height: 11000px;
-  min-height: 8000px;
+    position: relative;
+    width: 100%;
+    height: 35000px;
 }
 
 .ocean-creature:hover img {
@@ -464,3 +499,4 @@ body {
   height: 120px;
   object-fit: contain;
 }
+

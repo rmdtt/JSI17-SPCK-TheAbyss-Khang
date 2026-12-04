@@ -7,24 +7,36 @@
     <style>
         #content {
             text-align: center;
-            margin: 20px auto 120px;
-            color: #c4dce8;
-            font-size: 24px;
-            font-weight: normal;
+            max-width: 900px;
+            margin: 25px auto 120px;
+            padding: 0 20px;
+
+            color: #b9cdd3;
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
         }
 
         #name {
             text-align: center;
             margin-top: 100px;
-            color: #36d9ff;
-            font-size: 60px;
-            letter-spacing: 5px;
-            text-shadow: 0 0 15px rgba(54, 217, 255, 0.4);
+            padding: 0 15px;
+
+            color: #e4f3f6;
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(32px, 6vw, 54px);
+            font-weight: 600;
+            letter-spacing: 4px;
+
+            text-shadow: 0 0 20px rgba(120, 184, 197, 0.2);
         }
     </style>
     <link rel="stylesheet" href="/CSS/nav.css">
     <link rel="stylesheet" href="/CSS/ct&footer.css">
     <link rel="stylesheet" href="/CSS/add-cre.css">
+    <link rel="stylesheet" href="/CSS/search.css">
     <title>Add creatures</title>
 </head>
 
@@ -32,7 +44,7 @@
     <nav class="navbar">
         <a href="home.html" class="logo">The <span>Abyss</span></a>
 
-        <form class="search-form" action="#" method="get">
+        <form class="search-form" action="javascript:void(0)" method="get">
             <input type="search" name="creature" placeholder="Creature's name or depth..."
                 aria-label="Search for a sea creature or depth">
             <button type="submit">Search</button>
@@ -102,14 +114,27 @@
 
                 <!-- Size -->
                 <div class="add-cre-field">
-                    <label for="creature-size">Size *</label>
-                    <input type="text" id="creature-size" placeholder="Example: 15 cm" required maxlength="50">
+                    <label for="creature-size">Size(cm) *</label>
+                    <input type="number" id="creature-size" placeholder="Example: 15 cm" required maxlength="50">
                 </div>
 
                 <!-- Depth Range -->
                 <div class="add-cre-field">
-                    <label for="depth-range">Depth Range *</label>
-                    <input type="text" id="depth-range" placeholder="Example: 1000–2000 m" required maxlength="50">
+                    <label>Depth Range (m) *</label>
+
+                    <div class="depth-range-inputs">
+                        <div class="depth-input-group">
+                            <label for="depth-min">Min (m)</label>
+                            <input type="number" id="depth-min" placeholder="Minimum" min="0" step="any" required>
+                        </div>
+
+                        <span class="depth-separator">–</span>
+
+                        <div class="depth-input-group">
+                            <label for="depth-max">Max (m)</label>
+                            <input type="number" id="depth-max" placeholder="Maximum" min="0" step="any" required>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Water Type -->
@@ -189,10 +214,11 @@
     <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
 
     <script src="/CONNECT/firebase_config.js"></script>
+    <script src="/CONNECT/APi.js"></script>
 
-    <script src="/CONNECT/firebase_config.js"></script>
     <script src="/JS/auth-guard.js"></script>
     <script src="/JS/add-cre.js"></script>
+    <script src="/JS/search.js"></script>
 </body>
 
 </html>

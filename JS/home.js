@@ -146,19 +146,17 @@ async function mapLimit(items, limit, callback) {
 // =====================================
 // TẠO VỊ TRÍ SINH VẬT
 // =====================================
-
 function generateCreaturePositions(zone, count, options = {}) {
   const {
-    imageSize = 120,
-    gapX = 35,
-    gapY = 35,
-    leftReserved = 150,
-    rightReserved = 100,
+    imageSize = 160,
+    gapX = 15,
+    gapY = 15,
+    leftReserved = 100,
+    rightReserved = 60,
     padding = 20,
-    maxAttempts = 300,
+    maxAttempts = 500,
     depthRanges = [],
-    zoneDepthRange = { min: 0, max: 11000 },
-    zoneTopPx = 0
+    zoneDepthRange = { min: 0, max: 11000 }
   } = options;
 
   const width = zone.clientWidth;
@@ -170,24 +168,40 @@ function generateCreaturePositions(zone, count, options = {}) {
   const minY = imageSize / 2 + padding;
   const maxY = height - imageSize / 2 - padding;
 
+  // Mỗi sinh vật giữ nguyên vị trí trong mảng,
+  // kể cả khi không tìm được chỗ đặt.
+  const positions = new Array(count).fill(null);
+
   if (count <= 0 || maxX <= minX || maxY <= minY) {
-    return [];
+    console.warn("Khu vực không đủ diện tích:", zone);
+    return positions;
   }
 
-  const positions = [];
   const minDistance = imageSize + Math.min(gapX, gapY);
 
-  // 5 px tương ứng 1 m trên toàn đại dương.
   function depthToY(depth) {
-    return depth * 5;
-  }
+    const depthSpan = zoneDepthRange.max - zoneDepthRange.min;
 
+    if (depthSpan <= 0) return minY;
+
+    const clampedDepth = Math.max(
+      zoneDepthRange.min,
+      Math.min(zoneDepthRange.max, depth)
+    );
+
+    const ratio =
+      (clampedDepth - zoneDepthRange.min) / depthSpan;
+
+    return minY + ratio * (maxY - minY);
+  }
   function isValidPosition(x, y) {
     for (const creature of positions) {
+      if (!creature) continue;
+
       const dx = x - creature.x;
       const dy = y - creature.y;
 
-      if (Math.sqrt(dx * dx + dy * dy) < minDistance) {
+      if (Math.hypot(dx, dy) < minDistance) {
         return false;
       }
     }
@@ -196,8 +210,6 @@ function generateCreaturePositions(zone, count, options = {}) {
   }
 
   for (let i = 0; i < count; i++) {
-    let placed = false;
-
     const creatureRange = depthRanges[i];
 
     let allowedMinY = minY;
@@ -222,52 +234,34 @@ function generateCreaturePositions(zone, count, options = {}) {
         continue;
       }
 
-      // Tọa độ toàn đại dương
-      const globalMinY = depthToY(minDepth);
-      const globalMaxY = depthToY(maxDepth);
-
-      // Đổi sang tọa độ bên trong zone
-      allowedMinY = Math.max(
-        minY,
-        globalMinY - zoneTopPx
-      );
-
-      allowedMaxY = Math.min(
-        maxY,
-        globalMaxY - zoneTopPx
-      );
+      allowedMinY = depthToY(minDepth);
+      allowedMaxY = depthToY(maxDepth);
     }
 
     if (allowedMaxY < allowedMinY) {
-      console.warn(
-        "Khoảng tọa độ không hợp lệ:",
-        creatureRange,
-        { allowedMinY, allowedMaxY, zoneTopPx, height }
-      );
+      console.warn("Khoảng tọa độ không hợp lệ:", creatureRange);
       continue;
     }
 
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const x = minX + Math.random() * (maxX - minX);
 
-      const y =
-        allowedMinY +
+      const y = allowedMinY +
         Math.random() * (allowedMaxY - allowedMinY);
 
       if (isValidPosition(x, y)) {
-        positions.push({
+        positions[i] = {
           x,
           y,
           rotation: (Math.random() - 0.5) * 12,
           scale: 0.85 + Math.random() * 0.3
-        });
+        };
 
-        placed = true;
         break;
       }
     }
 
-    if (!placed) {
+    if (!positions[i]) {
       console.warn(
         "Không tìm được vị trí cho sinh vật:",
         i,
@@ -312,6 +306,7 @@ function normalizeCreature(item) {
 // HIỂN THỊ SINH VẬT THEO KHU VỰC
 // =====================================
 
+
 async function renderCreatures(depth) {
   const zone = document.getElementById(depth);
 
@@ -320,17 +315,15 @@ async function renderCreatures(depth) {
     return;
   }
 
-  const speciesList = creatureManager.activeCreatures?.[depth] || [];
+  const speciesList =
+    creatureManager.activeCreatures?.[depth] || [];
 
   zone.style.position = "relative";
 
-  // Chuẩn hóa dữ liệu
   const normalizedSpecies = speciesList
     .map(normalizeCreature)
     .filter(item => item && item.scientificName);
 
-  // Sinh vật người dùng dùng ảnh Cloudinary.
-  // Sinh vật API tiếp tục tìm ảnh Wikimedia.
   const images = await mapLimit(
     normalizedSpecies,
     5,
@@ -351,44 +344,33 @@ async function renderCreatures(depth) {
     .filter(item => item.image);
 
   const depthRanges = validSpecies.map(species => {
-    if (!species.isUserCreature) {
-      return null;
-    }
+    if (!species.isUserCreature) return null;
 
     return parseCreatureDepthRange(species.depthRange);
   });
-
-  const ocean = document.querySelector(".ocean");
-
-  if (!ocean) {
-    console.error("Không tìm thấy .ocean");
-    return;
-  }
-
-  // Vị trí bắt đầu của zone so với toàn đại dương.
-  const zoneTopPx =
-    zone.getBoundingClientRect().top -
-    ocean.getBoundingClientRect().top;
 
   const positions = generateCreaturePositions(
     zone,
     validSpecies.length,
     {
+      imageSize: 160,
+      gapX: 15,
+      gapY: 15,
+      leftReserved: 100,
+      rightReserved: 60,
       depthRanges,
-      zoneDepthRange: ZONE_DEPTH_RANGES[depth],
-      zoneTopPx
+      zoneDepthRange: ZONE_DEPTH_RANGES[depth]
     }
   );
 
-  if (positions.length !== validSpecies.length) {
-    console.warn("Không đủ vị trí:", depth);
-    return;
-  }
-
   const fragment = document.createDocumentFragment();
+  let displayedCount = 0;
 
   validSpecies.forEach((species, index) => {
     const position = positions[index];
+
+    // Không có vị trí thì chỉ bỏ qua sinh vật này.
+    if (!position) return;
 
     const creature = document.createElement("a");
     creature.className = "ocean-creature";
@@ -412,7 +394,8 @@ async function renderCreatures(depth) {
 
     creature.style.left = `${position.x}px`;
     creature.style.top = `${position.y}px`;
-    creature.style.transform = "translate(-50%, -50%)";
+    creature.style.transform =
+      `translate(-50%, -50%) rotate(${position.rotation}deg) scale(${position.scale})`;
 
     const img = document.createElement("img");
 
@@ -420,24 +403,28 @@ async function renderCreatures(depth) {
     img.alt = species.scientificName;
     img.loading = "lazy";
 
-    img.style.width = "120px";
-    img.style.height = "120px";
+    img.style.width = "160px";
+    img.style.height = "160px";
     img.style.objectFit = "contain";
 
     creature.appendChild(img);
     fragment.appendChild(creature);
+
+    displayedCount++;
   });
 
-  // Xóa sinh vật cũ
+  // Xóa sinh vật cũ rồi hiển thị danh sách mới.
   zone.querySelectorAll(".ocean-creature").forEach(
     element => element.remove()
   );
 
-  // Hiển thị sinh vật mới
   zone.appendChild(fragment);
 
-  console.log(`${depth}: ${validSpecies.length} sinh vật`);
+  console.log(
+    `${depth}: hiển thị ${displayedCount}/${validSpecies.length} sinh vật`
+  );
 }
+
 
 
 // =====================================
@@ -488,16 +475,31 @@ async function getUserCreatures(user) {
         return;
       }
 
-      const zone = data.zone;
+      const depthRange = parseCreatureDepthRange(
+        data.depthRange
+      );
 
-      if (!userCreatures[zone]) {
-        console.warn("Zone không hợp lệ:", zone);
-        return;
+      if (!depthRange) return;
+
+      const averageDepth =
+        (depthRange.min + depthRange.max) / 2;
+
+      let zone;
+
+      if (averageDepth <= 200) {
+        zone = "shallow";
+      } else if (averageDepth <= 1000) {
+        zone = "medium";
+      } else if (averageDepth <= 4000) {
+        zone = "deep";
+      } else {
+        zone = "abyssal";
       }
 
       userCreatures[zone].push({
         id: document.id,
         ...data,
+        zone,
         isUserCreature: true
       });
     });
@@ -505,7 +507,10 @@ async function getUserCreatures(user) {
     console.log("Sinh vật của tài khoản:", userCreatures);
 
   } catch (error) {
-    console.error("Không thể tải sinh vật người dùng:", error);
+    console.error(
+      "Không thể tải sinh vật người dùng:",
+      error
+    );
   }
 
   return userCreatures;
@@ -631,10 +636,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const oceanHeight = ocean.offsetHeight;
 
-    const maxScroll = Math.max(
-      1,
-      oceanHeight - window.innerHeight
-    );
+    const maxScroll = oceanHeight;
 
     const relativeScroll = window.scrollY - oceanTop;
 
@@ -676,22 +678,3 @@ document.addEventListener("DOMContentLoaded", () => {
     position: zone && getComputedStyle(zone).position
   });
 });
-
-
-// =====================================
-// KIỂM TRA MOBS
-// =====================================
-
-console.log("REAL_SCALE:", REAL_SCALE);
-console.log("getMOBSInfo:", typeof getMOBSInfo);
-
-getMOBSInfo("Balaenoptera musculus")
-  .then(data => {
-    console.log("MOBS TEST:", data);
-
-    console.log(
-      "SIZE TEST:",
-      calculateCreatureSize(data?.lengthCm)
-    );
-  })
-  .catch(error => console.error("MOBS TEST ERROR:", error));

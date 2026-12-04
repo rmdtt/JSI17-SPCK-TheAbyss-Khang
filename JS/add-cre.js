@@ -35,23 +35,24 @@ function getCurrentUser() {
 
 
 // Get the depth zone from the depth range
-function getDepthZone(depthRange) {
-    const numbers = depthRange.match(/\d+(?:\.\d+)?/g);
-
-    if (!numbers || numbers.length === 0) {
+// Get the depth zone from minimum and maximum depth
+function getDepthZone(minDepth, maxDepth) {
+    if (
+        !Number.isFinite(minDepth) ||
+        !Number.isFinite(maxDepth) ||
+        minDepth < 0 ||
+        maxDepth > 11000 ||
+        minDepth > maxDepth
+    ) {
         return null;
     }
 
-    const depths = numbers.map(Number);
-    const averageDepth = depths.reduce((sum, value) => sum + value, 0)
-        / depths.length;
+    const averageDepth = (minDepth + maxDepth) / 2;
 
     if (averageDepth <= 200) return "shallow";
     if (averageDepth <= 1000) return "medium";
     if (averageDepth <= 4000) return "deep";
-    if (averageDepth <= 11000) return "abyssal";
-
-    return null;
+    return "abyssal";
 }
 
 
@@ -89,8 +90,7 @@ async function saveCreature() {
     const user = await getCurrentUser();
 
     if (!user) {
-        statusText.textContent =
-            "Please log in before adding a creature.";
+        statusText.textContent = "Please log in before adding a creature.";
         return;
     }
 
@@ -103,11 +103,17 @@ async function saveCreature() {
     const scientificName =
         document.getElementById("scientific-name").value.trim();
 
-    const size =
-        document.getElementById("creature-size").value.trim();
+    const size = Number(
+        document.getElementById("creature-size").value
+    );
 
-    const depthRange =
-        document.getElementById("depth-range").value.trim();
+    const minDepth = Number(
+        document.getElementById("depth-min").value
+    );
+
+    const maxDepth = Number(
+        document.getElementById("depth-max").value
+    );
 
     const waterType =
         document.getElementById("water-type").value;
@@ -115,17 +121,43 @@ async function saveCreature() {
     const habitat =
         document.getElementById("creature-habitat").value;
 
-    if (!scientificName || !size || !depthRange || !waterType || !habitat) {
+    // Validate required fields
+    if (
+        !scientificName ||
+        document.getElementById("creature-size").value === "" ||
+        document.getElementById("depth-min").value === "" ||
+        document.getElementById("depth-max").value === "" ||
+        !waterType ||
+        !habitat
+    ) {
         statusText.textContent =
             "Please complete all creature information fields.";
         return;
     }
 
-    const zone = getDepthZone(depthRange);
+    // Validate numeric values
+    if (!Number.isFinite(size) || size <= 0) {
+        statusText.textContent = "Please enter a valid creature size.";
+        return;
+    }
 
-    if (!zone) {
+    if (
+        !Number.isFinite(minDepth) ||
+        !Number.isFinite(maxDepth) ||
+        minDepth < 0 ||
+        maxDepth > 11000 ||
+        minDepth > maxDepth
+    ) {
         statusText.textContent =
             "Please enter a valid depth range between 0 and 11000 m.";
+        return;
+    }
+
+    const depthRange = `${minDepth}–${maxDepth} m`;
+    const zone = getDepthZone(minDepth, maxDepth);
+
+    if (!zone) {
+        statusText.textContent = "Invalid depth range.";
         return;
     }
 
@@ -143,8 +175,10 @@ async function saveCreature() {
         // 2. Prepare creature data
         const creatureData = {
             scientificName,
-            size,
+            size: `${size} cm`,
             depthRange,
+            minDepth,
+            maxDepth,
             waterType,
             habitat,
             zone,
@@ -165,14 +199,14 @@ async function saveCreature() {
             .collection("creatures")
             .add(creatureData);
 
-        statusText.textContent =
-            "Creature added successfully!";
+        statusText.textContent = "Creature added successfully!";
 
-        // Reset the form
+        // 4. Reset the form
         imageInput.value = "";
         document.getElementById("scientific-name").value = "";
         document.getElementById("creature-size").value = "";
-        document.getElementById("depth-range").value = "";
+        document.getElementById("depth-min").value = "";
+        document.getElementById("depth-max").value = "";
         document.getElementById("water-type").value = "";
         document.getElementById("creature-habitat").value = "";
 
@@ -280,3 +314,58 @@ modal.addEventListener("click", function (event) {
         modal.classList.remove("active");
     }
 });
+
+// Chỉ cho phép nhập số dương hoặc số thập phân
+["creature-size", "depth-min", "depth-max"].forEach(id => {
+    const input = document.getElementById(id);
+
+    input.addEventListener("input", () => {
+        if (Number(input.value) < 0) {
+            input.value = "";
+        }
+    });
+});
+
+const depthMin = document.getElementById("depth-min");
+const depthMax = document.getElementById("depth-max");
+
+function validateDepthRange() {
+    const min = Number(depthMin.value);
+    const max = Number(depthMax.value);
+
+    const invalid =
+        depthMin.value !== "" &&
+        depthMax.value !== "" &&
+        max < min;
+
+    depthMax.setCustomValidity(
+        invalid
+            ? "Maximum depth must be greater than or equal to minimum depth."
+            : ""
+    );
+}
+
+depthMin.addEventListener("input", validateDepthRange);
+depthMax.addEventListener("input", validateDepthRange);
+
+// Check required HTML elements
+const requiredElements = [
+    imageInput,
+    preview,
+    fileName,
+    addButton,
+    statusText,
+    modal,
+    removeBgButton,
+    continueButton,
+    document.getElementById("scientific-name"),
+    document.getElementById("creature-size"),
+    document.getElementById("depth-min"),
+    document.getElementById("depth-max"),
+    document.getElementById("water-type"),
+    document.getElementById("creature-habitat")
+];
+
+if (requiredElements.some(element => !element)) {
+    console.error("Some required HTML elements are missing.");
+}
