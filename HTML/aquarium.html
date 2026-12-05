@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,26 +38,20 @@
         <a href="home.html" class="logo">The <span>Abyss</span></a>
 
         <form class="search-form" action="javascript:void(0)" method="get">
-            <input
-                type="search"
-                name="creature"
-                placeholder="Creature's name or depth..."
-                aria-label="Search for a sea creature or depth"
-            >
+            <input type="search" name="creature" placeholder="Creature's name or depth..."
+                aria-label="Search for a sea creature or depth">
             <button type="submit">Search</button>
         </form>
 
         <ul class="nav-links">
             <li>
-                <a href="aquarium.html"
-                    onclick="return checkAuthNavigation(event, this.href)">
+                <a href="aquarium.html" onclick="return checkAuthNavigation(event, this.href)">
                     Your Aquarium
                 </a>
             </li>
 
             <li>
-                <a href="addCre.html" class="add-btn"
-                    onclick="return checkAuthNavigation(event, this.href)">
+                <a href="addCre.html" class="add-btn" onclick="return checkAuthNavigation(event, this.href)">
                     Add Creature
                 </a>
             </li>
@@ -99,11 +92,9 @@
 
             <div class="fish-shadow"></div>
 
-            <img src="/IMG/coral1.png"
-                class="decoration coral-large" alt="">
+            <img src="/IMG/coral1.png" class="decoration coral-large" alt="">
 
-            <img src="/IMG/coral2.png"
-                class="decoration coral-medium" alt="">
+            <img src="/IMG/coral2.png" class="decoration coral-medium" alt="">
 
             <div class="rock rock-left"></div>
             <div class="rock rock-right"></div>
@@ -180,16 +171,43 @@
 
             </div>
 
-            <!-- STATUS -->
-            <div class="hud-label status-label">
-                STATUS
-            </div>
+            <!-- STATUS + LEADERBOARD -->
+            <div class="hud-bottom-row">
 
-            <div class="status-online">
-                <span class="status-dot"></span>
-                ONLINE
-            </div>
+                <div class="status-online">
+                    <span class="status-dot"></span>
+                    ONLINE
+                </div>
 
+                <button type="button" class="leaderboard-button" id="leaderboard-button">
+                    LEADERBOARD
+                </button>
+
+            </div>
+            <!-- LEADERBOARD POPUP -->
+            <div class="leaderboard-popup" id="leaderboard-popup" hidden>
+                <div class="leaderboard-popup-header">
+                    <h2>LEADERBOARD</h2>
+                    <button type="button" id="close-leaderboard">×</button>
+                </div>
+
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>PLAYER</th>
+                            <th>CREATURE</th>
+                            <th>SIZE</th>
+                            <th>TIME</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaderboard-body">
+                        <tr>
+                            <td colspan="4">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- CREATURE CARD -->
@@ -200,9 +218,15 @@
                 <div>
                     <div class="eyebrow">YOUR CREATURE</div>
 
-                    <h2 id="creature-name">
-                        Luma
-                    </h2>
+                    <div class="creature-name-row">
+                        <h2 id="creature-name">
+                            Luma
+                        </h2>
+
+                        <button type="button" id="disease-open-button" hidden>
+                            DISEASE
+                        </button>
+                    </div>
 
                     <div class="species">
                         Virtual marine creature
@@ -257,6 +281,51 @@
 
         </section>
 
+        <!-- DISEASE PANEL -->
+        <div id="disease-overlay" class="disease-overlay"></div>
+        <section class="disease-panel" id="disease-panel">
+
+            <button type="button" id="disease-close-button">
+                CLOSE ✕
+            </button>
+
+            <div class="eyebrow">CREATURE HEALTHCARE</div>
+            <h2>Disease Status</h2>
+
+            <div class="disease-info">
+                <span>Disease</span>
+                <strong id="disease-name">No disease</strong>
+            </div>
+
+            <div class="disease-info">
+                <span>Severity</span>
+                <strong id="disease-severity">NONE</strong>
+            </div>
+
+            <div class="disease-info">
+                <span>Recovery Progress</span>
+                <strong id="disease-recovery">0%</strong>
+            </div>
+
+            <div class="recovery-bar">
+                <div id="recovery-fill" class="recovery-fill"></div>
+            </div>
+
+            <div class="disease-info">
+                <span>Treatment Charges</span>
+                <strong id="treatment-charges">1</strong>
+            </div>
+
+            <button type="button" id="treatment-button">
+                USE MEDICAL TREATMENT
+            </button>
+
+            <div class="control-hint" id="disease-hint">
+                Your creature is healthy.
+            </div>
+
+        </section>
+
         <!-- CONTROL PANEL -->
         <section class="control-panel">
 
@@ -264,16 +333,13 @@
 
                 <div>
                     <div class="eyebrow">CARE & ENVIRONMENT</div>
-                    <h2>Controls</h2>
-
-                    <a href="instructions.html"
-                        class="help-btn"
-                        title="How to play">?</a>
+                    <h2>
+                        Controls
+                        <a href="instructions.html" class="help-btn" title="How to play">?</a>
+                    </h2>
                 </div>
 
-                <button class="icon-button"
-                    id="pause-button"
-                    title="Pause simulation">
+                <button class="icon-button" id="pause-button" title="Pause simulation">
                     Ⅱ
                 </button>
 
@@ -287,18 +353,24 @@
                     <strong id="temperature-value">24.0°C</strong>
                 </div>
 
-                <div class="temp-buttons">
-                    <button class="small-button" id="temp-down">−</button>
+                <div class="temperature-input-row">
+                    <input type="number" id="temperature-input" min="-2" max="35" step="0.1" value="24">
+                    <span>°C</span>
 
-                    <div class="temp-track">
-                        <div id="temp-indicator"></div>
-                    </div>
-
-                    <button class="small-button" id="temp-up">+</button>
+                    <button type="button" id="temperature-apply">
+                        APPLY
+                    </button>
                 </div>
 
                 <div class="control-hint" id="temp-hint">
-                    Day/night variation is simulated.
+                    Enter your desired water temperature.
+                </div>
+
+                <div class="temperature-compatibility">
+                    <span class="compatibility-dot" id="compatibility-dot"></span>
+                    <span id="compatibility-text">
+                        Checking temperature compatibility...
+                    </span>
                 </div>
 
             </div>
@@ -327,8 +399,15 @@
 
                 </div>
 
-                <div class="control-hint">
+                <div class="control-hint" id="brightness-hint">
                     Adjust aquarium lighting.
+                </div>
+
+                <div class="temperature-compatibility">
+                    <span class="compatibility-dot" id="brightness-compatibility-dot"></span>
+                    <span id="brightness-compatibility-text">
+                        Checking brightness compatibility...
+                    </span>
                 </div>
 
             </div>
@@ -403,13 +482,7 @@
                     Food amount (FU)
                 </label>
 
-                <input
-                    type="number"
-                    id="food-amount"
-                    min="0"
-                    step="0.5"
-                    value="0"
-                >
+                <input type="number" id="food-amount" min="0" step="0.5" value="0">
 
                 <p id="feed-hint" class="control-hint"></p>
 
@@ -427,6 +500,49 @@
         </div>
 
     </main>
+
+
+    <!-- DEATH REPORT OVERLAY -->
+    <div id="death-report-overlay" class="death-report-overlay">
+        <section id="death-report" class="death-report">
+
+            <div class="eyebrow">THE ABYSS · LIFECYCLE ENDED</div>
+
+            <h2>DEATH REPORT</h2>
+
+            <p id="death-report-name">Your creature's journey has ended.</p>
+
+            <div class="death-report-section">
+                <h3>CAUSE OF DEATH</h3>
+                <strong id="death-cause">Unknown</strong>
+                <p id="death-reason">Health reached zero.</p>
+            </div>
+
+            <div class="death-report-section">
+                <h3>SURVIVAL</h3>
+                <p>Survival time: <strong id="death-survival-time">0 days</strong></p>
+                <p>Reached day: <strong id="death-day">1</strong></p>
+                <p>Lowest Health: <strong id="death-lowest-health">0</strong></p>
+            </div>
+
+            <div class="death-report-section">
+                <h3>HEALTH STATISTICS</h3>
+                <div id="death-health-breakdown"></div>
+                <p>Total Health recovered: <strong id="death-health-recovered">0</strong></p>
+            </div>
+
+            <div class="death-report-section">
+                <h3>ACTIVITY STATISTICS</h3>
+                <div id="death-activity-breakdown"></div>
+                <p>Disease cases: <strong id="death-disease-count">0</strong></p>
+                <p>Medical treatments: <strong id="death-treatment-count">0</strong></p>
+            </div>
+            <button id="close-death-report" type="button">
+                CLOSE REPORT
+            </button>
+        </section>
+    </div>
+
 
     <footer>
         The Abyss
@@ -451,6 +567,32 @@
     <script src="/CONNECT/APi.js"></script>
     <script src="/JS/aquarium.js"></script>
     <script src="/JS/search.js"></script>
+    <script src="/JS/player-guard.js"></script>
 
+    <script>
+        const leaderboardButton =
+            document.getElementById("leaderboard-button");
+
+        const leaderboardPopup =
+            document.getElementById("leaderboard-popup");
+
+        const closeLeaderboard =
+            document.getElementById("close-leaderboard");
+
+
+        leaderboardButton.addEventListener("click", () => {
+            leaderboardPopup.hidden = false;
+
+            if (typeof window.loadAbyssLeaderboard === "function") {
+                window.loadAbyssLeaderboard();
+            }
+        });
+
+
+        closeLeaderboard.addEventListener("click", () => {
+            leaderboardPopup.hidden = true;
+        });
+    </script>
 </body>
+
 </html>

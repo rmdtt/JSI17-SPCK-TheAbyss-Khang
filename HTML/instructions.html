@@ -1,73 +1,544 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Abyss - Aquarium Instructions</title>
-    <link rel="stylesheet" href="CSS/instructions.css">
+    <link rel="stylesheet" href="/CSS/instructions.css">
 </head>
 <body>
 
-    <header>
-        <a href="aquarium.html" class="back-btn">← BACK TO AQUARIUM</a>
-        <h1>THE ABYSS</h1>
-        <p>AQUARIUM SURVIVAL GUIDE</p>
-    </header>
+<header class="page-header">
+    <a href="aquarium.html" class="back-btn">← BACK TO AQUARIUM</a>
+    <h1>THE ABYSS</h1>
+    <p>AQUARIUM SURVIVAL GUIDE</p>
+</header>
 
-    <main>
-        <h2>HOW TO PLAY</h2>
-        <p class="intro">
-            Take care of your creature and keep its aquarium healthy.
-            Maintain a suitable environment to help it survive.
+<main>
+
+    <section class="guide-intro">
+        <h2>PLAYER INSTRUCTIONS</h2>
+        <p>
+            Welcome to The Abyss. Your mission is to take care of your
+            deep-sea creature, maintain a suitable aquarium environment,
+            and help it survive for as long as possible.
+        </p>
+    </section>
+
+    <nav class="guide-navigation">
+        <a href="#statistics">Statistics</a>
+        <a href="#interactions">Interactions</a>
+        <a href="#environment">Environment</a>
+        <a href="#health">Health</a>
+        <a href="#disease">Disease</a>
+        <a href="#time">Time</a>
+        <a href="#death-report">Death Report</a>
+    </nav>
+
+    <!-- 1. CREATURE STATISTICS -->
+    <section class="guide-section" id="statistics">
+        <h2>01. CREATURE STATISTICS</h2>
+        <p>Understand the statistics that determine your creature's condition.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statistic</th>
+                        <th>Range / Unit</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Health</td>
+                        <td>0–100</td>
+                        <td>Represents your creature's overall health.</td>
+                    </tr>
+                    <tr>
+                        <td>Hunger</td>
+                        <td>0–100</td>
+                        <td>Indicates how hungry your creature is.</td>
+                    </tr>
+                    <tr>
+                        <td>Cleanliness</td>
+                        <td>0–100</td>
+                        <td>Represents aquarium cleanliness.</td>
+                    </tr>
+                    <tr>
+                        <td>Mood</td>
+                        <td>0–100</td>
+                        <td>Indicates your creature's mood.</td>
+                    </tr>
+                    <tr>
+                        <td>Temperature</td>
+                        <td>°C</td>
+                        <td>Shows the actual water temperature.</td>
+                    </tr>
+                    <tr>
+                        <td>Brightness</td>
+                        <td>0–100%</td>
+                        <td>Shows the actual aquarium brightness.</td>
+                    </tr>
+                    <tr>
+                        <td>Disease</td>
+                        <td>Active / Inactive</td>
+                        <td>Indicates whether your creature has a disease.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="guide-tip">
+            TIP: Monitor your creature's statistics regularly.
+            Keep Health, Cleanliness and Mood high while maintaining low Hunger.
+        </p>
+    </section>
+
+    <!-- 2. INTERACTION GUIDE -->
+    <section class="guide-section" id="interactions">
+        <h2>02. INTERACTION GUIDE</h2>
+        <p>Every interaction can affect your creature's condition.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>What You Do</th>
+                        <th>Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Feeding</td>
+                        <td>Give food to your creature.</td>
+                        <td>Reduces Hunger.</td>
+                    </tr>
+                    <tr>
+                        <td>Cleaning</td>
+                        <td>Clean the aquarium.</td>
+                        <td>Improves Cleanliness.</td>
+                    </tr>
+                    <tr>
+                        <td>Temperature</td>
+                        <td>Adjust water temperature.</td>
+                        <td>Changes Temperature Compatibility.</td>
+                    </tr>
+                    <tr>
+                        <td>Brightness</td>
+                        <td>Adjust aquarium lighting.</td>
+                        <td>Changes Brightness Compatibility.</td>
+                    </tr>
+                    <tr>
+                        <td>Toy</td>
+                        <td>Interact with aquarium toys.</td>
+                        <td>Supports Mood.</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Treatment</td>
+                        <td>Use a Treatment Charge.</td>
+                        <td>Attempts to cure Disease.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Feeding – Food Conversion</h3>
+        <p>
+            Food requirements depend on creature size and the game's
+            feeding formula. Avoid giving your creature too much food.
         </p>
 
-        <section class="guide">
-            <article>
-                <h3>🌡️ Temperature</h3>
-                <p>Adjust the aquarium temperature to maintain a suitable environment.</p>
-            </article>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Creature Size</th>
+                        <th>Food Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Small</td>
+                        <td>Refer to in-game feeding calculation</td>
+                    </tr>
+                    <tr>
+                        <td>Medium</td>
+                        <td>Refer to in-game feeding calculation</td>
+                    </tr>
+                    <tr>
+                        <td>Large</td>
+                        <td>Refer to in-game feeding calculation</td>
+                    </tr>
+                    <tr>
+                        <td>Giant</td>
+                        <td>Refer to in-game feeding calculation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-            <article>
-                <h3>🐟 Feed</h3>
-                <p>Give your creature food to reduce its hunger.</p>
-            </article>
+        <p class="guide-warning">
+            WARNING: Overfeeding can cause Health damage.
+        </p>
 
-            <article>
-                <h3>🧹 Clean</h3>
-                <p>Clean the aquarium to maintain water cleanliness.</p>
-            </article>
+        <h3>Other Interactions</h3>
+        <ul>
+            <li>Clean the aquarium regularly to maintain suitable conditions.</li>
+            <li>Use toys to interact with your creature.</li>
+            <li>Adjust environmental settings according to your creature's habitat.</li>
+            <li>Use Pause to stop or resume the simulation.</li>
+            <li>Use Game Speed to control simulation speed.</li>
+            <li>Save your progress regularly.</li>
+        </ul>
+    </section>
 
-            <article>
-                <h3>🧸 Toy</h3>
-                <p>Provide toys and enrichment for your creature.</p>
-            </article>
+    <!-- 3. ENVIRONMENT -->
+    <section class="guide-section" id="environment">
+        <h2>03. ENVIRONMENT MANAGEMENT</h2>
 
-            <article>
-                <h3>💡 Light</h3>
-                <p>Turn the aquarium lighting on or off.</p>
-            </article>
+        <h3>Temperature</h3>
+        <p>
+            Adjust the target temperature to match your creature's
+            ideal water temperature.
+        </p>
 
-            <article>
-                <h3>⏸️ Pause</h3>
-                <p>Pause or resume the aquarium simulation.</p>
-            </article>
+        <div class="formula">
+            Temperature Compatibility = max(0, 100 −
+            |Target Temperature − Ideal Temperature| × 8)
+        </div>
 
-            <article>
-                <h3>⏩ Game Speed</h3>
-                <p>Choose between 1×, 2× and 4× simulation speed.</p>
-            </article>
+        <h3>Ideal Temperature by Depth</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Depth</th>
+                        <th>Cold Water</th>
+                        <th>Warm Water</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>200 m</td><td>2°C</td><td>27°C</td></tr>
+                    <tr><td>1,000 m</td><td>2°C</td><td>17°C</td></tr>
+                    <tr><td>4,000 m</td><td>1.5°C</td><td>7°C</td></tr>
+                    <tr><td>6,000 m</td><td>1.5°C</td><td>3°C</td></tr>
+                    <tr><td>9,000 m or deeper</td><td>1.5°C</td><td>1.5°C</td></tr>
+                </tbody>
+            </table>
+        </div>
 
-            <article>
-                <h3>💾 Save</h3>
-                <p>Save your current aquarium progress.</p>
-            </article>
-        </section>
+        <h3>Brightness</h3>
+        <p>
+            Adjust aquarium brightness according to your creature's
+            natural habitat. Deeper environments generally require
+            lower brightness.
+        </p>
 
-        <footer>
-            <p>THE ABYSS — EXPLORE. CARE. SURVIVE.</p>
-        </footer>
-    </main>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Depth</th>
+                        <th>Ideal Brightness</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Below 200 m</td><td>100%</td></tr>
+                    <tr><td>200–999 m</td><td>40%</td></tr>
+                    <tr><td>1,000–3,999 m</td><td>15%</td></tr>
+                    <tr><td>4,000–5,999 m</td><td>5%</td></tr>
+                    <tr><td>6,000–8,999 m</td><td>2%</td></tr>
+                    <tr><td>9,000 m or deeper</td><td>0%</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="formula">
+            Brightness Compatibility = max(0, 100 −
+            |Target Brightness − Ideal Brightness|)
+        </div>
+
+        <h3>Compatibility Status</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Compatibility</th>
+                        <th>Status</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>90–100%</td><td>OPTIMAL</td><td>Excellent</td></tr>
+                    <tr><td>70–89%</td><td>GOOD</td><td>Suitable</td></tr>
+                    <tr><td>40–69%</td><td>FAIR</td><td>Moderate</td></tr>
+                    <tr><td>20–39%</td><td>POOR</td><td>Unsuitable</td></tr>
+                    <tr><td>0–19%</td><td>DANGEROUS</td><td>Dangerous</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="guide-tip">
+            TIP: Maintain both Temperature and Brightness Compatibility
+            at 90% or higher.
+        </p>
+
+        <h3>Environmental Damage</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Damage Formula</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Temperature</td>
+                        <td>|Actual − Ideal| × 0.003 × Simulated Seconds</td>
+                    </tr>
+                    <tr>
+                        <td>Brightness</td>
+                        <td>|Actual − Ideal| × 0.0003 × Simulated Seconds</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="guide-note">
+            Environmental damage is calculated using actual temperature
+            and brightness, not just target settings.
+        </p>
+    </section>
+
+    <!-- 4. HEALTH -->
+    <section class="guide-section" id="health">
+        <h2>04. HEALTH & RECOVERY</h2>
+
+        <h3>Health Conditions</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Health</th>
+                        <th>Condition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>71–100</td><td>Healthy</td></tr>
+                    <tr><td>41–70</td><td>Fair</td></tr>
+                    <tr><td>21–40</td><td>Poor</td></tr>
+                    <tr><td>1–20</td><td>Critical</td></tr>
+                    <tr><td>0</td><td>Deceased</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Natural Health Recovery</h3>
+        <p>Your creature can naturally recover Health only when ALL
+        of the following conditions are met:</p>
+
+        <ul>
+            <li>Temperature Compatibility ≥ 90%.</li>
+            <li>Brightness Compatibility ≥ 90%.</li>
+            <li>Hunger &lt; 50.</li>
+            <li>Cleanliness &gt; 70.</li>
+            <li>Mood &gt; 50.</li>
+            <li>No active disease.</li>
+        </ul>
+
+        <div class="formula">
+            Health Recovery Rate = 0.05 Health per simulated second
+        </div>
+
+        <p class="guide-note">
+            Actual recovery is limited by maximum Health and simultaneous
+            damage.
+        </p>
+    </section>
+
+    <!-- 5. DISEASE -->
+    <section class="guide-section" id="disease">
+        <h2>05. DISEASE & MEDICAL TREATMENT</h2>
+
+        <p>
+            Your creature may develop Aquarium Disease.
+            Monitor its condition and maintain healthy aquarium conditions.
+        </p>
+
+        <h3>Disease Severity</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>Current Health</th>
+                        <th>Damage / Simulated Second</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Mild</td><td>71–100</td><td>0.0045</td></tr>
+                    <tr><td>Moderate</td><td>41–70</td><td>0.009</td></tr>
+                    <tr><td>Severe</td><td>21–40</td><td>0.018</td></tr>
+                    <tr><td>Critical</td><td>1–20</td><td>0.036</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Natural Disease Recovery</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>Recovery Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Mild</td><td>2 in-game days</td></tr>
+                    <tr><td>Moderate</td><td>4 in-game days</td></tr>
+                    <tr><td>Severe</td><td>7 in-game days</td></tr>
+                    <tr><td>Critical</td><td>12 in-game days</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            Natural recovery requires all healthy conditions to remain
+            satisfied. If conditions stop being met, recovery progress
+            decreases.
+        </p>
+
+        <h3>Medical Treatment</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Success Chance</td><td>50%</td></tr>
+                    <tr><td>Failure Chance</td><td>50%</td></tr>
+                    <tr><td>Health Restored on Success</td><td>+50</td></tr>
+                    <tr><td>Initial Treatment Charges</td><td>1</td></tr>
+                    <tr><td>Additional Charges</td><td>+1 every 10 in-game days</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="guide-warning">
+            WARNING: Failed medical treatment results in immediate
+            creature death. Use Treatment Charges carefully.
+        </p>
+    </section>
+
+    <!-- 6. TIME AND GROWTH -->
+    <section class="guide-section" id="time">
+        <h2>06. TIME, GROWTH & SURVIVAL</h2>
+
+        <h3>Game Time Conversion</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Game Time</th>
+                        <th>Real Time at 1x</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 in-game minute</td><td>0.125 seconds</td></tr>
+                    <tr><td>1 in-game hour</td><td>7.5 seconds</td></tr>
+                    <tr><td>1 in-game day</td><td>180 seconds</td></tr>
+                    <tr><td>10 in-game days</td><td>30 minutes</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="formula">
+            Simulated Time = Real Time × Game Speed
+        </div>
+
+        <h3>Growth & Development</h3>
+        <p>
+            Creature growth depends on care conditions, including:
+        </p>
+        <ul>
+            <li>Temperature Compatibility.</li>
+            <li>Brightness Compatibility.</li>
+            <li>Hunger.</li>
+            <li>Cleanliness.</li>
+            <li>Mood.</li>
+        </ul>
+        <p class="guide-note">
+            Exact growth rates and maximum growth limits depend on the
+            current game configuration.
+        </p>
+    </section>
+
+    <!-- 7. DEATH REPORT -->
+    <section class="guide-section" id="death-report">
+        <h2>07. DEATH REPORT</h2>
+
+        <p>
+            When your creature reaches the end of its life cycle,
+            the Death Report displays its lifetime statistics.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statistic</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Cause of Death</td><td>Main recorded cause of death.</td></tr>
+                    <tr><td>Survival Time</td><td>Total simulated survival time.</td></tr>
+                    <tr><td>Death Day</td><td>In-game day when the creature died.</td></tr>
+                    <tr><td>Lowest Health</td><td>Lowest recorded Health.</td></tr>
+                    <tr><td>Health Lost</td><td>Damage recorded by individual cause.</td></tr>
+                    <tr><td>Health Recovered</td><td>Total Health restored.</td></tr>
+                    <tr><td>Disease Cases</td><td>Total recorded disease cases.</td></tr>
+                    <tr><td>Medical Treatments</td><td>Total treatment attempts.</td></tr>
+                    <tr><td>Feedings</td><td>Number of feeding actions.</td></tr>
+                    <tr><td>Tank Cleanings</td><td>Number of cleaning actions.</td></tr>
+                    <tr><td>Temperature Adjustments</td><td>Number of temperature adjustments.</td></tr>
+                    <tr><td>Brightness Adjustments</td><td>Number of brightness adjustments.</td></tr>
+                    <tr><td>Toy Interactions</td><td>Number of toy interactions.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 8. QUICK TIPS -->
+    <section class="guide-section" id="quick-tips">
+        <h2>08. QUICK SURVIVAL CHECKLIST</h2>
+
+        <ul class="survival-checklist">
+            <li>Monitor Health regularly.</li>
+            <li>Feed your creature carefully.</li>
+            <li>Avoid overfeeding.</li>
+            <li>Keep the aquarium clean.</li>
+            <li>Maintain ideal Temperature.</li>
+            <li>Adjust Brightness according to depth.</li>
+            <li>Keep Mood above 50.</li>
+            <li>Watch for signs of Disease.</li>
+            <li>Maintain healthy conditions for recovery.</li>
+            <li>Use Medical Treatment carefully.</li>
+        </ul>
+    </section>
+
+    <footer class="page-footer">
+        <h2>THE ABYSS</h2>
+        <p>EXPLORE THE DEPTHS. MAINTAIN THE BALANCE. PROTECT THE LIFE WITHIN.</p>
+        <a href="aquarium.html" class="back-btn">← RETURN TO AQUARIUM</a>
+    </footer>
+
+</main>
 
 </body>
 </html>

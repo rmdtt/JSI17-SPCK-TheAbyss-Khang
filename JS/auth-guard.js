@@ -41,7 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Chặn khách truy cập Aquarium và Add Creature
-function checkAuthNavigation(event, destination) {
+
+async function checkAuthNavigation(event, destination) {
     event.preventDefault();
 
     if (typeof firebase === "undefined" || !firebase.auth) {
@@ -49,14 +50,52 @@ function checkAuthNavigation(event, destination) {
         return false;
     }
 
-    const user = firebase.auth().currentUser;
+    const auth = firebase.auth();
+    const user = auth.currentUser;
 
-    if (user) {
-        window.location.href = destination;
-    } else {
-        alert("Please login or create an account to use this feature!");
+    if (!user) {
+        alert("Please login or create an account first!");
         window.location.href = "login.html";
+        return false;
     }
 
+    // Chỉ kiểm tra Player Name khi vào Aquarium
+    if (destination.includes("aquarium.html")) {
+        try {
+            const db = firebase.firestore();
+            const playerRef = db.collection("players").doc(user.uid);
+            const playerDoc = await playerRef.get();
+
+            if (!playerDoc.exists || !playerDoc.data().displayName) {
+                const playerName = prompt(
+                    "Welcome to The Abyss!\nEnter your Player Name:"
+                );
+
+                if (playerName === null) return false;
+
+                const name = playerName.trim();
+
+                if (name.length < 3 || name.length > 20) {
+                    alert("Player Name must contain 3–20 characters.");
+                    return false;
+                }
+
+                await playerRef.set({
+                    displayName: name,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+
+            window.location.href = destination;
+
+        } catch (error) {
+            console.error("Player registration error:", error);
+            alert("Unable to register Player Name. Please try again.");
+        }
+
+        return false;
+    }
+
+    window.location.href = destination;
     return false;
 }

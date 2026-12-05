@@ -465,25 +465,50 @@ if (addToAquariumButton) {
 
             if (addAquariumStatus) {
                 addAquariumStatus.textContent =
-                    "Adding creature to Aquarium...";
+                    "Checking your Aquarium...";
             }
 
-            await db
+            const aquariumRef = db
                 .collection("users")
                 .doc(currentUser.uid)
                 .collection("aquarium")
-                .doc("current")
-                .set({
-                    ...currentCreature,
-                    userId: currentUser.uid,
-                    updatedAt:
-                        firebase.firestore.FieldValue.serverTimestamp()
-                });
+                .doc("current");
+
+            const aquariumDoc = await aquariumRef.get();
+
+            // Nếu đã có sinh vật trong bể
+            if (aquariumDoc.exists) {
+                const confirmed = window.confirm(
+                    "WARNING!\n\n" +
+                    "You already have a creature in your Aquarium.\n" +
+                    "Changing creature may replace your current creature and its progress.\n\n" +
+                    "Do you want to continue?"
+                );
+
+                // Người chơi chọn CANCEL
+                if (!confirmed) {
+                    if (addAquariumStatus) {
+                        addAquariumStatus.textContent =
+                            "Creature change cancelled. Your Aquarium is unchanged.";
+                    }
+                    return;
+                }
+            }
+
+            // Chưa có sinh vật hoặc người chơi đã xác nhận
+            await aquariumRef.set({
+                ...currentCreature,
+                userId: currentUser.uid,
+                updatedAt:
+                    firebase.firestore.FieldValue.serverTimestamp()
+            });
 
             if (addAquariumStatus) {
                 addAquariumStatus.textContent =
-                    "Creature added to your Aquarium successfully!";
+                    "Creature added successfully!";
             }
+
+            window.location.href = "aquarium.html";
 
         } catch (error) {
             console.error("Add to Aquarium error:", error);
@@ -492,7 +517,6 @@ if (addToAquariumButton) {
                 addAquariumStatus.textContent =
                     "Unable to add creature. Please try again.";
             }
-
         } finally {
             addToAquariumButton.disabled = false;
         }
