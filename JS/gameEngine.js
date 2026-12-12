@@ -269,6 +269,21 @@ window.AbyssGame = (() => {
     return compatibility;
   }
 
+  function getTemperatureColor() {
+    const difference =
+      state.temperature - state.idealTemperature;
+
+    if (difference < -1) {
+      return "cold";
+    }
+
+    if (difference > 1) {
+      return "hot";
+    }
+
+    return "normal";
+  }
+
   function getTemperatureIndicator() {
     const value = state.temperatureCompatibility;
 
@@ -1467,6 +1482,8 @@ window.AbyssGame = (() => {
 
       phase: getPhase(),
       clock: getClock(),
+
+      temperatureColor: getTemperatureColor(),
 
       moodLabel: getMoodLabel(),
       moodIcon: getMoodIcon(),

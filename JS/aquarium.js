@@ -17,27 +17,41 @@
   const brightnessUp = $("brightness-up");
 
   function updateBrightness(s = AbyssGame.getState()) {
-    // Ánh sáng thực tế dùng để hiển thị trong bể
+    const brightness = Math.max(
+      0,
+      Math.min(100, Number(s.targetBrightness) || 0)
+    );
+
     if (aquarium) {
       aquarium.style.setProperty(
         "--water-brightness",
-        s.brightness / 100
+        brightness / 100
       );
     }
 
-    // Giá trị mục tiêu hiển thị trên bảng điều khiển
     if (brightnessValue) {
-      brightnessValue.textContent =
-        `${Math.round(s.targetBrightness)}%`;
+      brightnessValue.textContent = `${Math.round(brightness)}%`;
     }
 
-    // Vị trí thanh điều chỉnh theo giá trị mục tiêu
+    // Giữ nguyên cách căn dấu chấm đã sửa
     if (brightnessIndicator) {
-      brightnessIndicator.style.left =
-        `${s.targetBrightness}%`;
+      const track = brightnessIndicator.parentElement;
 
-      brightnessIndicator.style.transform =
-        "translateX(-50%)";
+      if (track) {
+        const dotWidth = brightnessIndicator.offsetWidth || 13;
+        const trackWidth = track.clientWidth;
+        const percent = Math.max(
+          0,
+          Math.min(100, Number(s.targetBrightness) || 0)
+        );
+
+        const x = dotWidth / 2 +
+          (trackWidth - dotWidth) * percent / 100;
+
+        brightnessIndicator.style.left = `${x}px`;
+        brightnessIndicator.style.transform =
+          "translate(-50%, -50%)";
+      }
     }
   }
 
@@ -456,6 +470,26 @@
 
   function render() {
     const s = AbyssGame.getState();
+
+    if (fish) {
+      const creatureImage = fish.querySelector("img");
+
+      if (creatureImage) {
+        creatureImage.classList.remove(
+          "creature-too-cold",
+          "creature-too-hot",
+          "creature-normal"
+        );
+
+        if (s.temperatureColor === "cold") {
+          creatureImage.classList.add("creature-too-cold");
+        } else if (s.temperatureColor === "hot") {
+          creatureImage.classList.add("creature-too-hot");
+        } else {
+          creatureImage.classList.add("creature-normal");
+        }
+      }
+    }
     if (fish) {
       const creatureImage = fish.querySelector("img");
 
