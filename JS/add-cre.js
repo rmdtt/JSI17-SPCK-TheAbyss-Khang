@@ -1,4 +1,3 @@
-
 const imageInput = document.getElementById("creature-image");
 const preview = document.getElementById("creature-preview");
 const fileName = document.getElementById("add-cre-filename");
